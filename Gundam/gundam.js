@@ -3,7 +3,7 @@ onbeforeunload = () => false
 const BANLIST = ["GD01-020"]
 const BANNED_PAIRS = [["ST01-010", "ST05-010"], ["GD01-008", "GD05-015"]]
 const RESTRICTED = { "ST02-016": 2 }
-const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 11-04"
+const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 11-22"
 document.title = TITLE
 let zoomed = ""
 
@@ -242,6 +242,36 @@ function rest(card, ctx = {}) {
 	}
 }
 
+function isGoodTrade(att, def) {
+	const aap = att.AP()
+	const dap = def.AP()
+	const ahp = att.HP() + att.hp_eob + att.hp_eot
+	const dhp = def.HP() + def.hp_eob + def.hp_eot
+	const afs = att.hasKw("First Strike")
+	const dfs = def.hasKw("First Strike")
+	// TODO: consider effect damage & (de)buffs
+	let we_die = ahp <= dap || def.text === "When this Unit deals battle damage to an enemy Unit, destroy that enemy Unit."
+	let they_die = dhp <= aap || att.text === "When this Unit deals battle damage to an enemy Unit, destroy that enemy Unit."
+	if (afs && !dfs && they_die) we_die = false
+	if (dfs && !afs && we_die) they_die = false
+
+	// Free kill helps a little, even with Suppression: 5012 vs 4987. TODO: Limit to breach?
+	const free_kill = they_die && !we_die
+	if (free_kill) return true
+	else if (they_die) {
+		let good_trade = valUnit(def) > valUnit(att)
+		// Prefer to hit shields instead of dying with these keywords
+		let kws = ["Breach", "High-Maneuver", "Suppression"]
+		// Blocker|First Strike|Repair|Support make no difference or should trade
+		for (const kw of kws) good_trade = good_trade && !att.hasKw(kw)
+		if (good_trade) {
+			// log(`FIXME: trading ${att} for ${def}`)
+			return true
+		}
+	}
+	return false
+}
+
 async function battle(att, def) {
 	if (delay === 0) return
 	await render()
@@ -388,7 +418,7 @@ async function mutateDeck() {
 		// sample and verify
 		ngames.value = 25
 		// AI (B) is unstable at 17900
-		let batches = 17950 / ngames.value
+		let batches = 19000 / ngames.value
 		for (let i = batches; i > 0; --i) {
 			await playGames()
 			p1w += player_wins[0]
@@ -686,6 +716,7 @@ function linksWith(unit, pilot) {
 	for (let part of unit.link.split("/")) {
 		if (part === `[${pilot_name}]`) return true // (Neil)
 		if (part === `[${pilot.name}]`) return true // (Machu)
+		if (pilot_name === "Milliardo Peacecraft" && part === "Zechs Merquise") return true
 		if (pilot_name === "Quattro Bajeena" && part === "Char Aznable") return true
 		if (inStr(part, " Trait")) part = part.slice(0, -6)
 		if (pilot.hasTrait(part.slice(1, -1))) return true
@@ -934,9 +965,9 @@ class Card {
 		const id = this.id.split("_")[0]
 		if (classes === "facedown") return `<div id="c${this.cid}" class="card${this.rested ? " rested" : ""} facedown${inStr(this.type, "RESOURCE") ? " resource" : ""}" style="z-index:${z}; left:${left}vmin; top:${top}vmin; border-color: black; background-color: white;" onclick='zoom(this)'></div>`
 
-		if (raw) return `<div id="c${this.cid}" class="card${this.rested ? " rested" : ""}${classes ? " " + classes : ""}${this.type === "RESOURCE" ? " resource" : ""}" style="z-index:${z}; left:${left}vmin; top:${top}vmin; border-color:var(--${this.color}); background-color:var(--${this.color});background-image:url(https://exburst.dev/gundam/cards/sd/${id}.webp); font-size: 1vmin; text-shadow: #000 0 0 1px" onclick='zoom(this)'><div class="pricecheck" onclick="window.open(\`https://kaiofcards.com/search?q=${escapeHTML(encodeURIComponent(this.name))}\`, '_blank'); event.stopPropagation();"></div>${this.level} ${this.id}<br>${this.cost}<div style="font-size:0.5vmin"><b>${escapeHTML(this.name)}</b><br>${this.traits}<br>${escapeHTML(this.text).replaceAll("\n", "<br>")}</div>${this.link.length > 1 ? this.link : ""} ${this.ap || this.hp ? "" + this.ap + " " + this.hp : ""}</div>`
+		if (raw) return `<div id="c${this.cid}" class="card${this.rested ? " rested" : ""}${classes ? " " + classes : ""}${this.type === "RESOURCE" ? " resource" : ""}" style="z-index:${z}; left:${left}vmin; top:${top}vmin; border-color:var(--${this.color}); background-color:var(--${this.color});background-image:url(https://multi-deckplanet.us-southeast-1.linodeobjects.com/gundam/${id}.webp); font-size: 1vmin; text-shadow: #000 0 0 1px" onclick='zoom(this)'><div class="pricecheck" onclick="window.open(\`https://kaiofcards.com/search?q=${escapeHTML(encodeURIComponent(this.name))}\`, '_blank'); event.stopPropagation();"></div>${this.level} ${this.id}<br>${this.cost}<div style="font-size:0.5vmin"><b>${escapeHTML(this.name)}</b><br>${this.traits}<br>${escapeHTML(this.text).replaceAll("\n", "<br>")}</div>${this.link.length > 1 ? this.link : ""} ${this.ap || this.hp ? "" + this.ap + " " + this.hp : ""}</div>`
 
-		return `<div id="c${this.cid}" class="card${this.rested ? " rested" : ""}${classes ? " " + classes : ""}${this.type === "RESOURCE" ? " resource" : ""}" style="z-index:${z}; left:${left}vmin; top:${top}vmin; border-color:var(--${this.color}); background-color:var(--${this.color}); background-image:url(https://exburst.dev/gundam/cards/sd/${id}.webp);" onclick="zoom(this)" oncontextmenu="if (this.classList.contains('glow')) { event.preventDefault(); chosen = this.id; }"><div class="pricecheck" onclick="window.open(\`https://kaiofcards.com/search?q=${escapeHTML(encodeURIComponent(this.name))}\`, '_blank'); event.stopPropagation();"></div>${this.cid} ${this.damage ? '<div style="color: red">' + this.damage + " DMG</div>" : ""} ${this.sick ? '<div style="color: red">not ready</div>' : ""}${(this.AP() !== 0 || this.HP() !== 0) ? this.AP() + "/" + this.HP() : ""}</div>`
+		return `<div id="c${this.cid}" class="card${this.rested ? " rested" : ""}${classes ? " " + classes : ""}${this.type === "RESOURCE" ? " resource" : ""}" style="z-index:${z}; left:${left}vmin; top:${top}vmin; border-color:var(--${this.color}); background-color:var(--${this.color}); background-image:url(https://multi-deckplanet.us-southeast-1.linodeobjects.com/gundam/${id}.webp);" onclick="zoom(this)" oncontextmenu="if (this.classList.contains('glow')) { event.preventDefault(); chosen = this.id; }"><div class="pricecheck" onclick="window.open(\`https://kaiofcards.com/search?q=${escapeHTML(encodeURIComponent(this.name))}\`, '_blank'); event.stopPropagation();"></div>${this.cid} ${this.damage ? '<div style="color: red">' + this.damage + " DMG</div>" : ""} ${this.sick ? '<div style="color: red">not ready</div>' : ""}${(this.AP() !== 0 || this.HP() !== 0) ? this.AP() + "/" + this.HP() : ""}</div>`
 	}
 
 	isUnit() {
@@ -1485,7 +1516,7 @@ async function loadNewCards() {
 			card.card_hp || card.card_hp_boost,
 			card.card_level,
 			card.card_cost,
-			(card.card_text_unstyled || "").replaceAll("\\\\", "\\").replaceAll(/[\[<]br ?\/?[\]>]/g, "\n").replaceAll(/\[(Blocker|Breach|First Strike|High-Maneuver|Repair|Support|Suppression)\]/g, "<$1>").replaceAll(/\[(\w+) (\d)\]/g, "<$1 $2>").replaceAll(/(Deploy|Link|Turn)\] ([A-Z])/, "$1]$2").replace(/\n$/, ""), // DeckPlanet bug workarounds.
+			(card.card_text_unstyled || "").replaceAll("\\\\", "\\").replaceAll(/[\[<]br ?\/?[\]>]/g, "\n").replaceAll(/\[(Blocker|Breach|First Strike|High-Maneuver|Repair|Support|Suppression)\]/g, "<$1>").replaceAll(/\[(\w+) (\d)\]/g, "<$1 $2>").replaceAll(/(Deploy|Link|Turn)\] ([A-Z])/, "$1]$2").replace(/\n$/, "").replaceAll("：", ": ").replace("and activate it: ", "and activate it:"), // DeckPlanet bug workarounds.
 			card.card_zones ? card.card_zones.filter(z => z !== "-") : [],
 			card.card_traits,
 			[null, "", "-"].includes(card.card_link_requirement) ? "" : card.card_link_requirement.replaceAll(" / ", "/"),
@@ -2011,6 +2042,12 @@ async function run(card, act = "Main", clause = "", ctx = {}) {
 }
 /** runs events */
 async function publish(clause, cards, ctx) {
+	if (clause === " destroys an enemy Unit with battle damage, ") {
+		let u = ctx["destroyer"]
+		if (u.owner === active_player && u.pilot) {
+			u.owner.kw_eot.push("ST12-016")
+		}
+	}
 	for (const c of cards) await run(c, "", clause, ctx)
 }
 /** logs ran */
@@ -2110,7 +2147,99 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 			debugger;
 		}
 		t = t.slice(mo[0].length)
-	}	
+	}
+
+	// Cost
+	let cost = ""
+	if (mo = t.match(/^(Rest 1 friendly Unit): /)) {
+		// Pay this cost after choosing.
+		cost = mo[1]
+		if (fu.filter(c => !c.rested).length < 1) return false
+		t = t.slice(mo[0].length)
+	}
+	// Base
+	if (mo = t.match(/^Rest this Base: /)) {
+		if (card.rested) return false
+		// TODO: Let choose code handle choice.
+		if (t === "Rest this Base: All friendly Link Units get AP+1 during this turn.") {
+			if (card.rested) return false
+			// Main ability so check for can attack.
+			targets = fu.filter(c => !c.rested && !c.sick && c.linked())
+			if (targets.length < 1) return false
+			rest(card)
+			targets.forEach(c => eotAP(c, 1))
+			await sleep(400)
+			await render()
+			return true
+		}
+		if (t === "Rest this Base: Choose 1 friendly Unit. It gets AP+1 during this turn.") {
+			target = fu.filter(c => !c.rested && !c.sick)[0]
+			if (!target) return false
+			rest(card)
+			eotAP(target, 1)
+			return true
+		}
+		if (t === "Rest this Base: Choose 1 friendly Unit. It recovers 1 HP.") {
+			target = fu.filter(c => c.damage > 0 && c.getRepair() < c.damage)[0]
+			if (!target) return false
+			rest(card)
+			await target.recover(1)
+			return true
+		}
+		if (t === "Rest this Base: Choose 1 friendly (Londo Bell) Unit. During this turn, when it receives enemy damage, reduce it by 1.") {
+			target = fu.filter(c => !c.rested && !c.sick && c.hasTrait("Londo Bell"))[0]
+			if (!target) return false
+			rest(card)
+			eotHP(target)
+			return true
+		}
+		if (t === "Rest this Base: Choose 1 friendly (ZAFT) Unit with 5 or more AP. It gains <Breach 3> during this battle.") {
+			target = fua.filter(c => c.hasTrait("ZAFT") && c.AP() >= 5)[0]
+			if (!myturn || !target || !eu.some(c => c.rested) || !en.base && en.shield.length < 1) return false
+			rest(card)
+			eobKw(target, "Breach 3")
+			return true
+		}
+		if (t === "Rest this Base: Choose 1 of your damaged Units. It gets AP+2 during this turn.") {
+			target = fu.filter(c => c.damage > 0 && !c.rested && !c.sick)[0]
+			if (!target) return false
+			rest(card)
+			eotAP(target, 2)
+			return true
+		}
+		if (mo = t.match(/^Rest this Base: If a friendly \(([^)]+?)\) Link Unit is in play, choose 1 friendly Unit. It gets AP\+2 during this turn.$/)) {
+			if (!fu.some(c => c.hasTrait(mo[1]) && c.linked())) return false
+			target = fu.filter(c => !c.rested && !c.sick)[0]
+			if (!target) return false
+			rest(card)
+			eotAP(target, 2)
+			return true
+		}
+		if (mo = t.match(/^Rest this Base: If a friendly \(([^)]+?)\) Unit is in play, choose 1 enemy Unit. It gets AP-1 during this turn./)) {
+			if (!fu.some(c => c.hasTrait(mo[1]))) return false
+			target = eu.filter(c => myturn ? c.rested : (!c.rested && !c.sick))[0]
+			if (!target) return false
+			rest(card)
+			eotAP(target, -1)
+			return true
+		}
+		if (t === "Rest this Base: If one of your Units has been destroyed by one of your (Neo Zeon) card's effects during this turn, deploy 1 (Neo Zeon) Unit card that is Lv.3 or lower from your hand.") {
+			if (p.battle.length > 5 || !p.kw_eot.includes("Neo Zeon friendly fire")) return false
+			target = p.hand.filter(c => c.type === "UNIT" && c.hasTrait("Neo Zeon") && c.LEVEL() <= 3)[0]
+			if (!target) return false
+			rest(card)
+			await p.deployFromHand(ctx, target)
+			return true
+		}
+		if (t === "Rest this Base: If a friendly Unit paired with a Pilot has destroyed an enemy Unit with battle damage this turn, choose 1 enemy Unit that is Lv.4 or lower. Deal 1 damage to it.") {
+			targets = eu.filter(c => c.LEVEL() <= 4)
+			target = chooseDmgTarget(card, targets)
+			if (!target || !p.kw_eot.includes("ST12-016")) return false
+			rest(card)
+			t = "choose 1 enemy Unit that is Lv.4 or lower. Deal 1 damage to it."
+		}
+	}
+
 	if (mo = t.match(/^[Dd]uring your turn, /)) {
 		if (!myturn) return false  // already checked in getSectionText
 		t = t.slice(mo[0].length)
@@ -2193,6 +2322,10 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 	if (mo = t.match(/^If there are (\d+) or more (other )?rested Units in play, /) || t.match(/If (\d+) or more other rested Units are in play, /)) {
 		if (mo[2] && fu.concat(eu).filter(c => c.rested).length < mo[1]) return false
 		else if (fu.concat(eu).filter(c => c !== u && c.rested).length < mo[1]) return false
+		t = t.slice(mo[0].length)
+	}
+	if (mo = t.match(/^If there is a player with 3 or less Shields, /)) {
+		if (p1.shield.length > 3 && p2.shield.length > 3) return false
 		t = t.slice(mo[0].length)
 	}
 	if (mo = t.match(/^If you have (\d+) or more other Units in play, /)) {
@@ -2371,6 +2504,11 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 	}
 
 	if (t === "When playing this card, choose 1 of the following effects and activate it:") {
+		if (card.text === "[Burst]Choose 1 enemy Unit. It gets AP-3 during this turn.\n[Main]/[Action]When playing this card, choose 1 of the following effects and activate it:\n■Choose 1 to 2 enemy Units with 3 or less HP. Rest them.\n■Choose 1 enemy Unit. It gets AP-3 during this turn.") {
+			targets = eu.filter(c => c.HP() <= 3 && !c.rested)
+			if (targets.length > 0) t = "Choose 1 to 2 enemy Units with 3 or less HP. Rest them."
+			else t = "Choose 1 enemy Unit. It gets AP-3 during this turn."
+		}
 		if (card.text === "[Action]When playing this card, choose 1 of the following effects and activate it:\n■Choose 1 enemy Unit with 5 or less HP. Return it to its owner's hand.\n■Choose 1 Unit. It recovers 3 HP.") {
 			if (eu.some(c => c.HP() <= 5)) t = "Choose 1 enemy Unit with 5 or less HP. Return it to its owner's hand."
 			else /* if (fu.some(c => c.damage > 0 && c.getRepair() < 3)) */ t = "Choose 1 Unit. It recovers 3 HP."
@@ -2378,6 +2516,11 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		if (card.text === "[Main]When playing this card, choose 1 of the following effects and activate it:\n■Place 1 rested Resource.\n■Choose 1 Pilot card that is Lv.5 or higher from your trash. Add it to your hand.") {
 			if (p.trash.some(c => c.type === "PILOT" && c.LEVEL() >= 5)) t = "Choose 1 Pilot card that is Lv.5 or higher from your trash. Add it to your hand."
 			else t = "Place 1 rested Resource."
+		}
+		if (card.text === "[Action]When playing this card, choose 1 of the following effects and activate it:\n■Choose 1 enemy Unit that is Lv.2 or lower. Destroy it.\n■Choose 1 friendly Unit and 1 enemy Unit that is Lv.5 or higher. Deal 2 damage to them.") {
+			if (eu.some(c => c.LEVEL() <= 2)) t = "Choose 1 enemy Unit that is Lv.2 or lower. Destroy it."
+			else if (eu.some(c => c.LEVEL() >= 5 && c.HP() <= 2) && fu.some(c => c.HP() > 2)) t = "Choose 1 friendly Unit and 1 enemy Unit that is Lv.5 or higher. Deal 2 damage to them."
+			else return false
 		}
 	}
 
@@ -2426,7 +2569,14 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		}
 		return true
 	}
-
+	// choose instead
+	if (t === "Choose 1 enemy Unit that is Lv.5 or lower. It gets AP-3 during this turn. If there are 4 or more Command cards in your trash, choose 1 enemy Unit instead.") {
+		if (p.trash.filter(c => c.type === "COMMAND").length >= 4) {
+			t = "Choose 1 enemy Unit. It gets AP-3 during this turn."
+		} else {
+			t = "Choose 1 enemy Unit that is Lv.5 or lower. It gets AP-3 during this turn."
+		}
+	}
 	// Trim "you may choose"
 	// choose
 	if (mo = t.match(/^([Yy]ou may )?[Cc]hoose /) || t.match(/[Aa]ll enemy players (may )?each choose /)) {
@@ -2470,6 +2620,12 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 				for (; i < 2; ++i) await en.breakShield(card, false)
 				return true
 			}
+			if (t === "That player chooses 2 Unit cards from their trash. Exile them from the game.") {
+				targets = en.trash.filter(c => c.isUnit())
+				if (targets.length < 2) return false
+				exile(targets.slice(0, 2))
+				return true
+			}
 			if (t === "They may draw 1. If they draw with this effect, draw 1.") {
 				if (en.deck.length < 2 || p.deck.length < 2) return false
 				await en.draw()
@@ -2483,6 +2639,15 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 					await en.discard(ctx)
 					return true
 				}
+			}
+			if (t === "You and that player each choose 1 of your own Units. Begin a battle between them and only perform the damage step.") {
+				target = (ai && mySort(fu, c => -c.HP())[0]) || await chooseCard(fu)
+				if (!target) return false
+				let their = mySort(eu, c => -c.HP())[0]
+				if (!their) return false
+				if (!isGoodTrade(target, their)) return false
+				await doBattle(target, their)
+				return true
 			}
 		}
 		if (mo = t.match(/^1 of your (rested )?Resources. /)) {
@@ -2560,6 +2725,12 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 				targets = targets.slice(0, mo.groups.num)
 				if (targets.length < mo.groups.num) return false
 			}
+			target = targets[0]
+			if (!target) return false
+			t = t.slice(mo[0].length)
+		}
+		if (mo = t.match(/^battling this Unit\. /)) {
+			targets = targets.filter(c => c === attacker || c === defender)
 			target = targets[0]
 			if (!target) return false
 			t = t.slice(mo[0].length)
@@ -2971,6 +3142,11 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 			rest(target, {rester: card})
 			t = t.slice(mo[0].length)
 			if (t === "") return true
+			if (t === "Then, if there are 7 or more cards in your trash, it gets AP-2 during this turn.") {
+				if (p.trash.length < 7) return true
+				eotAP(target, -2)
+				return true
+			}
 		}
 		if (t === "Return it to the bottom of its owner's deck.") {
 			target.owner.battle = target.owner.battle.filter(c => c !== target)
@@ -2986,6 +3162,10 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 			if (t === "") return true
 		}
 		if (mo = t.match(/^Deal (\d+) damage to it\.$/)) {
+			if (cost === "Rest 1 friendly Unit") {
+				target = mySort(fu.filter(c => !c.rested), c => !c.sick + c.AP())[0]
+				await rest(target, {"rester": card})
+			}
 			const dmg = parseInt(mo[1])
 			return await dealDamage(u, chooseDmgTarget(u, targets, dmg), dmg)
 		}
@@ -3073,6 +3253,10 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 			eotKw(target, "[During Link][Destroyed]Choose 1 friendly (League Militaire) Unit. Set it as active.")
 			return true
 		}
+		if (card.text === "[Action]Choose 1 friendly Unit. It gains the following effect during this battle: \n■When this Unit destroys an enemy Unit with battle damage, choose 1 enemy Unit with 2 or less AP. Destroy it.\n[Pilot][M'Quve]") {
+			eobKw(u, "When this Unit destroys an enemy Unit with battle damage, choose 1 enemy Unit with 2 or less AP. Destroy it.")
+			return true
+		}
 	}
 	// Potentially unchosen effects, eg "When a friendly (Clan) Unit links, it gains <Breach 3> during this turn."
 	if (t === "It can't attack during this turn.") {
@@ -3119,10 +3303,11 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		target.stunned = true
 		return true
 	}
-	if (mo = t.match(/^and 1 enemy Unit. Deal (\d) damage to them.$/)) {
-		let dmg = parseInt(mo[1])
+	if (mo = t.match(/^and 1 enemy Unit( that is Lv.5 or higher)?. Deal (\d) damage to them.$/)) {
+		let dmg = parseInt(mo[2])
 		const mine = chooseDmgTarget(card, targets, dmg, true, false)
-		const their = chooseDmgTarget(card, eu, dmg, true)
+		let additional_targets = mo[1] ? eu.filter(c => c.LEVEL() >= 5) : eu
+		const their = chooseDmgTarget(card, additional_targets, dmg, true)
 		if (!mine || !their) return false
 		await dealDamage(card, mine, dmg)
 		await dealDamage(card, their, dmg)
@@ -3135,7 +3320,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 	// 	if (their2) await dealDamage(card, their2)
 	// 	return !!(their1 || their2)
 	// }
-	if (t == "Destroy this Unit：Choose 1 enemy Base/enemy Shield this Unit is battling. Deal 6 damage to it.") {
+	if (t == "Destroy this Unit: Choose 1 enemy Base/enemy Shield this Unit is battling. Deal 6 damage to it.") {
 		// The action step is before the damage step, so
 		if (!(defender && defender.hasKw("First Strike") && defender.AP() >= u.HP()) && u.AP() >= 6) return false
 		ctx = {...ctx, destroyer: card}
@@ -3146,7 +3331,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		} else await dealDamage(card, defender, 6)
 		return true
 	}
-	if (t === "Rest 2 of your Units：Set this Unit as active.") {
+	if (t === "Rest 2 of your Units: Set this Unit as active.") {
 		if (!u.rested) return false
 		targets = mySort(fu.filter(c => !c.rested), c => -c.sick).slice(0, 2)
 		if (targets.length < 2) return false
@@ -3155,7 +3340,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		await activate(u)
 		return true
 	}
-	if (t === "Rest this Unit：Destroy this and choose 1 enemy Unit that is Lv.5 or lower. Deal 1 damage to it.") {
+	if (t === "Rest this Unit: Destroy this and choose 1 enemy Unit that is Lv.5 or lower. Deal 1 damage to it.") {
 		if (u.rested) return false
 		targets = eu.filter(c => c.LEVEL() <= 5)
 		target = chooseDmgTarget(card, targets)
@@ -3283,6 +3468,13 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		return true
 	}
 
+	if (t === "Exile them from the game. If you do, choose 1 enemy Unit. Deal 3 damage to it.") {
+		target = chooseDmgTarget(card, eu, 3)
+		if (!target) return false
+		exile(targets)
+		await dealDamage(card, target, 3)
+		return true
+	}
 	if (t === "You may exile the specified number of (G Generation) cards in your trash from the game. If you do, activate the following effect:") {
 		mo = u.text.match(/Development (\d+)/)
 		targets = p.trash.filter(c => c.hasTrait("G Generation")).slice(0, parseInt(mo[1]))
@@ -3294,7 +3486,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 	}
 
 	// Activate Main
-	if (t === "Rest this Unit：Choose 1 of your Units. Deal 1 damage to it. It gets AP+1 during this turn.") {
+	if (t === "Rest this Unit: Choose 1 of your Units. Deal 1 damage to it. It gets AP+1 during this turn.") {
 		if (u.rested) return false
 		targets = fu
 		if (targets.length < 1) return false
@@ -3307,7 +3499,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		eotAP(target)
 		return true
 	}
-	if (t === "Rest 3 of your (CB) Units：Choose 1 enemy Unit. Deal 4 damage to it.") {
+	if (t === "Rest 3 of your (CB) Units: Choose 1 enemy Unit. Deal 4 damage to it.") {
 		let mine = fu.filter(c => !c.rested && c.hasTrait("CB")).slice(0, 3)
 		if (mine.length < 3) return false
 		target = chooseDmgTarget(card, eu, 4)
@@ -3384,7 +3576,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		return true
 	}
 	// Activate Action
-	if (t === "①：If it is your opponent's turn, choose 1 Unit. It gets AP+1 during this battle.") {
+	if (t === "①: If it is your opponent's turn, choose 1 Unit. It gets AP+1 during this battle.") {
 		if (myturn) return false
 		if (defender) target = defender
 		if (!target || !await p.pay(1, card, true, t)) return false
@@ -3402,7 +3594,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		if (target.hasTrait("ZAFT")) await publish("When you use this Unit's <Support> to increase a (ZAFT) Unit's AP, ", [u])
 		return true
 	}
-	if (t === "①：Choose 1 of your rested white Units with <Blocker>. Set it as active. It can't attack during this turn.") {
+	if (t === "①: Choose 1 of your rested white Units with <Blocker>. Set it as active. It can't attack during this turn.") {
 		target = fu.filter(c => c.rested && c.color === "WHITE" && c.hasKw("Blocker"))
 		target = targets[0]
 		if (!target || !await p.pay(1, card, true, t)) return false
@@ -3410,12 +3602,12 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		target.sick = true
 		return true
 	}
-	if (t === "①：Choose 1 other Unit that is being attacked. It gets AP+1 during this battle.") {
+	if (t === "①: Choose 1 other Unit that is being attacked. It gets AP+1 during this battle.") {
 		if (!defender || defender === u || !defender.isUnit() || defender.owner !== p || !await p.pay(1, card, true, t)) return false
 		eobAP(defender)
 		return true
 	}
-	if (t === "①：Choose 1 Unit card with <Repair>/<Breach>/<First Strike>/<Support>/<High-Maneuver>/<Suppression>/<Blocker> from your trash. During this turn, this Unit gets AP+1 and all <Repair>/<Breach>/<First Strike>/<Support>/<High-Maneuver>/<Suppression>/<Blocker> on that Unit card.") {
+	if (t === "①: Choose 1 Unit card with <Repair>/<Breach>/<First Strike>/<Support>/<High-Maneuver>/<Suppression>/<Blocker> from your trash. During this turn, this Unit gets AP+1 and all <Repair>/<Breach>/<First Strike>/<Support>/<High-Maneuver>/<Suppression>/<Blocker> on that Unit card.") {
 		targets = p.trash.filter(c => c.type === "UNIT" && c.text && c.text[0] === "<")
 		if (!ai) target = await chooseCard(targets)
 		else target = targets[0]
@@ -3426,12 +3618,12 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		}
 		return true
 	}
-	if (t === "④：Set this Unit as active.") {
+	if (t === "④: Set this Unit as active.") {
 		if (!u.rested || !await p.pay(4, card, true, t)) return false
 		await activate(u)
 		return true
 	}
-	if (mo = t.match(/^①：This Unit gets AP\+(\d+) during this (battle|turn).$/)) {
+	if (mo = t.match(/^①: This Unit gets AP\+(\d+) during this (battle|turn).$/)) {
 		if (myturn && u.rested) return false
 		if (!myturn && u !== defender) return false
 		if (!await p.pay(1, card, true, t)) return false
@@ -3447,12 +3639,12 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		eu.forEach(async c => await dealDamage(card, c))
 		return true
 	}
-	if (t === "②：If you have a Unit with \"Gundam Aerial\" in its card name that is Lv.5 or higher in play, deploy 1 [Gundnode]((Quiet Zero)･AP2･HP2･<Breach 1>) Unit token.") {
+	if (t === "②: If you have a Unit with \"Gundam Aerial\" in its card name that is Lv.5 or higher in play, deploy 1 [Gundnode]((Quiet Zero)･AP2･HP2･<Breach 1>) Unit token.") {
 		if (!fu.some(c => inStr(c.name, "Gundam Aerial") && c.LEVEL() >= 5) || !await p.pay(2, card)) return false
 		await p.deployToken(ctx, "Gundnode")
 		return true
 	}
-	if (t === "Discard 1 (Zeon)/(Neo Zeon) Unit card：If a Pilot is not paired with this Unit, choose 1 (Newtype) Pilot card that is Lv.3 or lower from your trash. Pair it with this Unit.") {
+	if (t === "Discard 1 (Zeon)/(Neo Zeon) Unit card: If a Pilot is not paired with this Unit, choose 1 (Newtype) Pilot card that is Lv.3 or lower from your trash. Pair it with this Unit.") {
 		if (u.pilot) return false
 		target = p.trash.filter(c => c.type === "PILOT" && c.traits.includes("Newtype") && c.LEVEL() <= 3)[0]
 		if (!target) return false
@@ -3460,6 +3652,13 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		if (targets.length < 1) return false
 		await p.discard(ctx, 1, targets)
 		await pair(u, target)
+		return true
+	}
+	if (t === "Destroy 1 friendly Unit token: This Unit gains <Breach 3> during this turn.") {
+		target = fu.filter(c => c.isToken())[0]
+		if (!target || u.rested || u.sick) return false
+		await destroy(target, {"destroyer": card})
+		eotKw(u, "Breach 3")
 		return true
 	}
 	if (t === "Exile 3 (Titans) cards from your trash: This Unit gains <Breach 4> during this turn.") {
@@ -3470,7 +3669,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		eotKw(u, "Breach 4")
 		return true
 	}
-	if (t === "Exile 1 Command card from your trash：Choose 1 enemy Unit. It gets AP-1 during this turn.") {
+	if (t === "Exile 1 Command card from your trash: Choose 1 enemy Unit. It gets AP-1 during this turn.") {
 		let mine = p.trash.filter(c => c.type === "COMMAND")[0]
 		if (!mine) return false
 		target = eu.filter(c => c.rested && c.AP() > 0)[0]
@@ -3479,7 +3678,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		eotAP(target, -1)
 		return true
 	}
-	if (t === "Exile 2 Command cards in your trash from the game：During this battle, when this Unit receives enemy damage, reduce it by 2.") {
+	if (t === "Exile 2 Command cards in your trash from the game: During this battle, when this Unit receives enemy damage, reduce it by 2.") {
 		let mine = p.trash.filter(c => c.type === "COMMAND").slice(0, 2)
 		if (mine.length < 2) return false
 		if (![attacker, defender].includes(u)) return false
@@ -3489,7 +3688,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		eobHP(u, 2)
 		return true
 	}
-	if (t === "Exile 2 Command cards from your trash from the game：Choose 1 damaged enemy Unit that is Lv.7 or lower. Rest it. It won't be set as active during the start phase of your opponent's next turn.") {
+	if (t === "Exile 2 Command cards from your trash from the game: Choose 1 damaged enemy Unit that is Lv.7 or lower. Rest it. It won't be set as active during the start phase of your opponent's next turn.") {
 		let mine = p.trash.filter(c => c.type === "COMMAND").slice(0, 2)
 		if (mine.length < 2) return false
 		target = mySort(eu.filter(c => c.damage > 0 && c.LEVEL() <= 7), c => -c.AP())[0]
@@ -3498,9 +3697,24 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		target.stunned = true
 		return true
 	}
+	if (mo = t.match(/Exile (\d) cards in your trash from the game: This Unit gains <(.+?)> during this (battle|turn)./)) {
+		let mine = p.trash.slice(0, mo[1])
+		if (mine.length < mo[1]) return
+		if (mo[2] === "Suppression") {
+			if (u !== attacker) return false
+			if (en.base || defender) return false
+			eobKw(u, mo[2])
+			return true
+		} else if (mo[2] === "First Strike") {
+			if (u === attacker && (!defender || defender.HP() > u.AP())) return false
+			if (u === defender && (!attacker || attacker.HP() > u.AP())) return false
+			eotKw(u, mo[2])
+			return true
+		}
+	}
 
 	// Base
-	if (t === "Rest 1 of your (Earth Federation) Units：Choose 1 enemy Unit that is Lv.3 or lower. Rest it.") {
+	if (t === "Rest 1 of your (Earth Federation) Units: Choose 1 enemy Unit that is Lv.3 or lower. Rest it.") {
 		if (myturn && fua.length < 2) return false
 		target = eu.filter(c => c.LEVEL() <= 3 && !c.rested)[0]
 		if (!target) return false
@@ -3510,7 +3724,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		rest(target, {rester: card})
 		return true
 	}
-	if (t === "Exile 3 blue cards from your trash：Set this Unit as active. It can't choose the enemy player as its attack target during this turn.") {
+	if (t === "Exile 3 blue cards from your trash: Set this Unit as active. It can't choose the enemy player as its attack target during this turn.") {
 		if (!u.rested) return false
 		targets = p.trash.filter(c => c.color === "BLUE").slice(0, 3)
 		if (targets.length < 3) return false
@@ -3524,7 +3738,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		await activate(u)
 		return true
 	}
-	if (t === `②, return this Unit to the bottom of its owner's deck：Choose 1 Unit card with "Impulse Gundam" in its card name that is Lv.4 or higher from your trash. Deploy it.`) {
+	if (t === `②, return this Unit to the bottom of its owner's deck: Choose 1 Unit card with "Impulse Gundam" in its card name that is Lv.4 or higher from your trash. Deploy it.`) {
 		if (u.pilot || p.resource.filter(c => !c.rested).length < 2) return false
 		// TODO: Improve target
 		target = p.trash.filter(c => c.level >= 4 && inStr(c.name, "Impulse Gundam"))[0]
@@ -3599,14 +3813,14 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 	if (mo = t.match(/^this Unit recovers (\d+) HP.$/)) {
 		return await u.recover(mo[1])
 	}
-	if (t === "②：Choose 1 of your Units. It recovers 2 HP.") {
+	if (t === "②: Choose 1 of your Units. It recovers 2 HP.") {
 		target = mySort(fu.filter(c => c.damage > 0), c => -c.damage)[0]
 		if (!target) return false
 		if (!await p.pay(2, u, true, t)) return false
 		await target.recover(2)
 		return true
 	}
-	if (t === "②：Choose 1 enemy Unit. It gets AP-1 during this battle.") {
+	if (t === "②: Choose 1 enemy Unit. It gets AP-1 during this battle.") {
 		target = eu[0]
 		if (attacker && attacker.owner === en && defender) target = attacker
 		if (defender && defender.owner === en && attacker && defender.canDamage(attacker)) target = defender
@@ -3669,17 +3883,6 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		}
 		return toHand(card)
 	}
-	if (t === "Rest this Base：All friendly Link Units get AP+1 during this turn.") {
-		if (card.rested) return false
-		// Main ability so check for can attack.
-		targets = fu.filter(c => !c.rested && !c.sick && c.linked())
-		if (targets.length < 1) return false
-		rest(card)
-		targets.forEach(c => eotAP(c, 1))
-		await sleep(400)
-		await render()
-		return true
-	}
 	if (t === "all friendly (G Generation) Units recover 1 HP.") {
 		fu.filter(async c => c.hasTrait("G Generation") && await c.recover())
 		return true
@@ -3694,73 +3897,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		targets.forEach(async c => await c.recover(2))
 		return true
 	}
-	if (mo = t.match(/^Rest this Base：/)) {
-		if (t === "Rest this Base：Choose 1 friendly Unit. It gets AP+1 during this turn.") {
-			if (card.rested) return false
-			target = fu.filter(c => !c.rested && !c.sick)[0]
-			if (!target) return false
-			rest(card)
-			eotAP(target, 1)
-			return true
-		}
-		if (t === "Rest this Base：Choose 1 friendly Unit. It recovers 1 HP.") {
-			if (card.rested) return false
-			target = fu.filter(c => c.damage > 0 && c.getRepair() < c.damage)[0]
-			if (!target) return false
-			rest(card)
-			await target.recover(1)
-			return true
-		}
-		if (t === "Rest this Base：Choose 1 friendly (Londo Bell) Unit. During this turn, when it receives enemy damage, reduce it by 1.") {
-			if (card.rested) return false
-			target = fu.filter(c => !c.rested && !c.sick && c.hasTrait("Londo Bell"))[0]
-			if (!target) return false
-			rest(card)
-			eotHP(target)
-			return true
-		}
-		if (t === "Rest this Base：Choose 1 friendly (ZAFT) Unit with 5 or more AP. It gains <Breach 3> during this battle.") {
-			if (card.rested) return false
-			target = fua.filter(c => c.hasTrait("ZAFT") && c.AP() >= 5)[0]
-			if (!myturn || !target || !eu.some(c => c.rested) || !en.base && en.shield.length < 1) return false
-			rest(card)
-			eobKw(target, "Breach 3")
-			return true
-		}
-		if (t === "Rest this Base：Choose 1 of your damaged Units. It gets AP+2 during this turn.") {
-			if (card.rested) return false
-			target = fu.filter(c => c.damage > 0 && !c.rested && !c.sick)[0]
-			if (!target) return false
-			rest(card)
-			eotAP(target, 2)
-			return true
-		}
-		if (mo = t.match(/^Rest this Base：If a friendly \(([^)]+?)\) Link Unit is in play, choose 1 friendly Unit. It gets AP\+2 during this turn.$/)) {
-			if (card.rested || !fu.some(c => c.hasTrait(mo[1]) && c.linked())) return false
-			target = fu.filter(c => !c.rested && !c.sick)[0]
-			if (!target) return false
-			rest(card)
-			eotAP(target, 2)
-			return true
-		}
-		if (mo = t.match(/^Rest this Base：If a friendly \(([^)]+?)\) Unit is in play, choose 1 enemy Unit. It gets AP-1 during this turn./)) {
-			if (card.rested || !fu.some(c => c.hasTrait(mo[1]))) return false
-			target = eu.filter(c => myturn ? c.rested : (!c.rested && !c.sick))[0]
-			if (!target) return false
-			rest(card)
-			eotAP(target, -1)
-			return true
-		}
-		if (t === "Rest this Base：If one of your Units has been destroyed by one of your (Neo Zeon) card's effects during this turn, deploy 1 (Neo Zeon) Unit card that is Lv.3 or lower from your hand.") {
-			if (card.rested || p.battle.length > 5 || !p.kw_eot.includes("Neo Zeon friendly fire")) return false
-			target = p.hand.filter(c => c.type === "UNIT" && c.hasTrait("Neo Zeon") && c.LEVEL() <= 3)[0]
-			if (!target) return false
-			rest(card)
-			await p.deployFromHand(ctx, target)
-			return true
-		}
-	}
-	if (t === "②：Deploy 1 [Gundam]((White Base Team)･AP3･HP3) Unit token if you have no Units in play, deploy 1 [Guncannon]((White Base Team)･AP2･HP2) Unit token if you have only 1 Unit in play, or deploy 1 [Guntank]((White Base Team)･AP1･HP1) Unit token if you have 2 or more Units in play.") {
+	if (t === "②: Deploy 1 [Gundam]((White Base Team)･AP3･HP3) Unit token if you have no Units in play, deploy 1 [Guncannon]((White Base Team)･AP2･HP2) Unit token if you have only 1 Unit in play, or deploy 1 [Guntank]((White Base Team)･AP1･HP1) Unit token if you have 2 or more Units in play.") {
 		if (!await p.pay(2, u, true, t)) return false
 		if (fu.length === 0) {
 			await p.deployToken(ctx, "Gundam")
@@ -3771,7 +3908,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		}
 		return true
 	}
-	if (t === "②：Choose 1 friendly Unit with <Blocker>. Set it as active. It can't attack during this turn.") {
+	if (t === "②: Choose 1 friendly Unit with <Blocker>. Set it as active. It can't attack during this turn.") {
 		target = fu.filter(c => c.rested && c.hasKw("Blocker"))[0]
 		if (!target || !await p.pay(2, u, true, t)) return false
 		await activate(target, true)
@@ -4040,7 +4177,8 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		await dealDamage(card, target, 3)
 		return true
 	}
-	if (t === "①, rest 1 friendly (CB) Unit：Choose 1 enemy Unit that is Lv.5 or lower. Deal 1 damage to it.") {
+	// pay
+	if (t === "①, rest 1 friendly (CB) Unit: Choose 1 enemy Unit that is Lv.5 or lower. Deal 1 damage to it.") {
 		target = chooseDmgTarget(u, eu.filter(c => c.LEVEL() <= 5))
 		if (!target) return false
 		const mine = mySort(fu.filter(c => !c.rested && c.hasTrait("CB")), c => -c.sick || c.AP())[0]
@@ -4050,14 +4188,24 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		await dealDamage(u, target)
 		return true
 	}
-	if (t === "①：Choose 1 enemy Unit with 2 or less AP. Deal 1 damage to it.") {
+	if (t === "①: Choose 1 enemy Unit with 2 or less AP. Deal 1 damage to it.") {
 		target = chooseDmgTarget(card, eu.filter(c => c.AP() <= 2))
 		if (!target) return false
 		if (!await p.pay(1, card, true, t)) return false
 		await dealDamage(card, target)
 		return true
 	}
-	if (t === "①：Choose 1 Unit that is Lv.4 or higher. It gets AP+1 during this battle.") {
+	if (t === "①: Choose 1 of your Unit tokens and 1 enemy Unit. Begin a battle between them and only perform the damage step.") {
+		target = (ai && mySort(fu, c => -c.HP())[0]) || await chooseCard(fu)
+		if (!target) return false
+		let their = mySort(eu, c => -c.HP())[0]
+		if (!their) return false
+		if (!isGoodTrade(target, their)) return false
+		if (!await p.pay(1, card, true, t)) return false
+		await doBattle(target, their)
+		return true
+	}
+	if (t === "①: Choose 1 Unit that is Lv.4 or higher. It gets AP+1 during this battle.") {
 		target = [attacker, defender].filter(c => c && c.owner === p && c.LEVEL() >= 4)
 		if (!target) return false
 		if (!await p.pay(1, u, true, t)) return false
@@ -4098,6 +4246,12 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 	if (t === "Deal 1 damage to it. When this effect destroys an enemy Unit, draw 1.") {
 		await dealDamage(u, target)
 		if (!en.battle.includes(target)) await p.draw()
+		return true
+	}
+	if (t === "Deploy 1 to 2 [Bit / Funnel]((Long-Range Weapon)･AP2･HP2･This Unit can't be paired with a Pilot or attack) Unit tokens.") {
+		if (fu.length > 5) return false
+		await p.deployToken(ctx, "Bit / Funnel")
+		if (fu.length < 5) await p.deployToken(ctx, "Bit / Funnel")
 		return true
 	}
 	if (t === "Deploy 2 [Wire-Guided Arm]((Zeon)･AP2･HP1・This Unit can't be paired with a Pilot) Unit tokens.") {
@@ -4237,6 +4391,15 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 			}
 		}
 		t = t.slice(mo[0].length)
+		if (t === "Then, if you have not set one of your Resources as active with an effect this turn, choose a number of your Resources equal to the number of enemy players. Set them as active.") {
+			if (p.kw_eot.includes("Set resource active with effect")) return true
+			target = p.resource.filter(c => c.rested)[0]
+			if (target) {
+				activate(target, true)
+				p.kw_eot.push("Set resource active with effect")
+			}
+			return true
+		}
 		if (t === "Then, this Unit gains <First Strike> during this turn.") {
 			eotKw(u, "First Strike")
 			return true
@@ -4434,7 +4597,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		rest(target, {rester: card})
 		return true
 	}
-	if (t === "Rest 1 of your other (League Militaire) Units：Choose 1 enemy Unit with 4 or less HP. Rest it.") {
+	if (t === "Rest 1 of your other (League Militaire) Units: Choose 1 enemy Unit with 4 or less HP. Rest it.") {
 		const mine = fu.filter(c => c !== u && !c.rested && c.hasTrait("League Militaire"))[0]
 		target = mySort(eu.filter(c => c.HP() <= 4 && !c.rested), c => -c.AP())[0]
 		if (!mine || !target) return false
@@ -4628,8 +4791,13 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		return true
 	}
 	let look = 0
+	if (t === "Destroy it. If you do, look at the top 4 cards of your deck. You may deploy 1 Unit card that is Lv.4 or lower among them. Return the remaining cards randomly to the bottom of your deck.") {
+		await destroy(target, {"destroyer": card})
+		look = 4
+		t = t.slice("Destroy it. If you do, look at the top 4 cards of your deck. ".length)
+	}
 	if (mo = t.match(/^You may discard 1. If you do, /)) {
-		if (t.match(/^You may discard 1. If you do, look at the top 3 cards of your deck./)) {
+		if (t.match(/^You may discard 1. If you do, look at the top 3 cards of your deck\.? ?/)) {
 			if (p.hand.length < 1) return false
 			await p.discard(ctx)
 			look = 3
@@ -4696,11 +4864,17 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		if (mo = t.match(/^You may reveal 1 \(([^)]+?)\) (Base|Command|Pilot|Unit) card among them and add it to your hand./)) {
 			target = targets.filter(c => c.type === mo[2].toUpperCase() && c.hasTrait(mo[1]))[0]
 		}
+		else if (mo = t.match(/^You may deploy 1 Unit card that is Lv.4 or lower among them./)) {
+			target = targets.filter(c => c.type === "UNIT" && c.level <= 4)[0]
+		}
 		else if (mo = t.match(/^You may deploy 1 \((.+?)\) Unit card that is Lv.4 or lower among them./)) {
 			target = targets.filter(c => c.type === "UNIT" && c.level <= 4 && c.hasTrait(mo[1]))[0]
 		}
 		else if (mo = t.match(/^You may reveal 1 (Base|Command|Pilot|Unit) card among them and add it to your hand./)) {
 			target = targets.filter(c => c.type === mo[1].toUpperCase())[0]
+		}
+		else if (mo = t.match(/^You may reveal 1 (Base|Command|Pilot|Unit) card whose Lv. is equal to or lower than this Unit among them and add it to your hand./)) {
+			target = targets.filter(c => c.type === mo[1].toUpperCase() && c.LEVEL() <= u.LEVEL())[0]
 		}
 		else if (inStr(t, "You may reveal 1 (Academy) Unit card/Command card among them and add it to your hand.")) {
 			target = targets.filter(c => (c.type === "UNIT" || c.type === "COMMAND") && c.hasTrait("Academy"))[0]
@@ -4731,6 +4905,8 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		}
 		else if (inStr(t, "You may reveal 1 (Operation Meteor)/(G Team) Unit card/Pilot card among them and add it to your hand.")) {
 			target = targets.filter(c => (c.hasTrait("Operation Meteor") || c.hasTrait("G Team")) && (c.type === "UNIT" || c.type === "PILOT"))[0]
+		} else if (t === "You may reveal a number of cards equal to the number of enemy players among them and add them to your hand.") {
+			target = targets[0]
 		} else if (t === "Return it to the top or bottom of your deck.") {
 			const c = targets[0]
 			// TODO: Untapped resource length?
@@ -5099,34 +5275,8 @@ async function playGame() {
 				def = prone.filter(bc => att.canDamage(bc))[0]
 				if (def) {
 					// Attack unit if enemy has more defense (TODO: count active blockers?)
-					let attack_unit = p.shield.length + !!p.base < enemy.shield.length + !!enemy.base
-					const aap = att.AP()
-					const dap = def.AP()
-					const ahp = att.HP() + att.hp_eob + att.hp_eot
-					const dhp = def.HP() + def.hp_eob + def.hp_eot
-					const afs = att.hasKw("First Strike")
-					const dfs = def.hasKw("First Strike")
-					// TODO: consider effect damage & (de)buffs
-					let we_die = ahp <= dap || def.text === "When this Unit deals battle damage to an enemy Unit, destroy that enemy Unit."
-					let they_die = dhp <= aap || att.text === "When this Unit deals battle damage to an enemy Unit, destroy that enemy Unit."
-					if (afs && !dfs && they_die) we_die = false
-					if (dfs && !afs && we_die) they_die = false
-
-					// Free kill helps a little, even with Suppression: 5012 vs 4987. TODO: Limit to breach?
-					const free_kill = they_die && !we_die
-					if (free_kill) attack_unit |= free_kill
-					else if (they_die) {
-						let good_trade = valUnit(def) > valUnit(att)
-						// Prefer to hit shields instead of dying with these keywords
-						let kws = ["Breach", "High-Maneuver", "Suppression"]
-						// Blocker|First Strike|Repair|Support make no difference or should trade
-						for (const kw of kws) good_trade = good_trade && !att.hasKw(kw)
-						if (good_trade) {
-							// log(`FIXME: trading ${att} for ${def}`)
-							attack_unit |= good_trade
-						}
-					}
-
+					let attack_unit = (p.shield.length + !!p.base) < (enemy.shield.length + !!enemy.base)
+					attack_unit |= isGoodTrade(att, def)
 					// Don't attack unit if enemy is open.
 					if (!must_attack_unit && enemy.shield.length + !!enemy.base < 1) attack_unit = false
 
@@ -5320,7 +5470,7 @@ async function playGames() {
 				throw Error(ex)
 			}
 		}
-		if (game > 1 && (delay > 0 || game === window.games)) showStats()
+		if (game > 1 && (delay > 0 || game == window.games)) showStats()
 		if (delay > 0) {
 			delay = 1
 			await render()

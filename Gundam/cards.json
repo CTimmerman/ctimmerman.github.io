@@ -8,7 +8,7 @@
 		"level": 6,
 		"link": "[Lowe Guele]",
 		"name": "Gundam Astray Red Frame Custom (EX)",
-		"text": "[Activate･Main][Once per Turn]Exile 2 Command cards from your trash from the game：Choose 1 damaged enemy Unit that is Lv.7 or lower. Rest it. It won't be set as active during the start phase of your opponent's next turn.",
+		"text": "[Activate･Main][Once per Turn]Exile 2 Command cards from your trash from the game: Choose 1 damaged enemy Unit that is Lv.7 or lower. Rest it. It won't be set as active during the start phase of your opponent's next turn.",
 		"traits": [
 			"G Generation"
 		],
@@ -610,7 +610,7 @@
 		"level": 3,
 		"link": "",
 		"name": "Taurus (Sanc Kingdom)",
-		"text": "[Activate･Action][Once per Turn]①：Choose 1 other Unit that is being attacked. It gets AP+1 during this battle.",
+		"text": "[Activate･Action][Once per Turn]①: Choose 1 other Unit that is being attacked. It gets AP+1 during this battle.",
 		"traits": [
 			"G Generation"
 		],
@@ -1292,7 +1292,7 @@
 		"level": 4,
 		"link": "",
 		"name": "Daryl Lorenz",
-		"text": "[Burst]Add this card to your hand.\n[During Link][Activate･Action][Once per Turn]①：If it is your opponent's turn, choose 1 Unit. It gets AP+1 during this battle.",
+		"text": "[Burst]Add this card to your hand.\n[During Link][Activate･Action][Once per Turn]①: If it is your opponent's turn, choose 1 Unit. It gets AP+1 during this battle.",
 		"traits": [
 			"G Generation",
 			"Support"
@@ -2111,7 +2111,7 @@
 		"level": 4,
 		"link": "[Char Aznable]",
 		"name": "Char's Gelgoog",
-		"text": "[Activate･Main]Discard 1 (Zeon)/(Neo Zeon) Unit card：If a Pilot is not paired with this Unit, choose 1 (Newtype) Pilot card that is Lv.3 or lower from your trash. Pair it with this Unit.",
+		"text": "[Activate･Main]Discard 1 (Zeon)/(Neo Zeon) Unit card: If a Pilot is not paired with this Unit, choose 1 (Newtype) Pilot card that is Lv.3 or lower from your trash. Pair it with this Unit.",
 		"traits": [
 			"Zeon"
 		],
@@ -2668,7 +2668,7 @@
 		"level": 4,
 		"link": "",
 		"name": "Geara Doga (Heavy Armed Type)",
-		"text": "[Activate･Main][Once per Turn]①：Choose 1 enemy Unit with 2 or less AP. Deal 1 damage to it.",
+		"text": "[Activate･Main][Once per Turn]①: Choose 1 enemy Unit with 2 or less AP. Deal 1 damage to it.",
 		"traits": [
 			"Neo Zeon"
 		],
@@ -2762,7 +2762,7 @@
 		"level": 3,
 		"link": "",
 		"name": "Galluss-K",
-		"text": "[Activate･Action][Once per Turn]①：Choose 1 Unit that is Lv.4 or higher. It gets AP+1 during this battle.",
+		"text": "[Activate･Action][Once per Turn]①: Choose 1 Unit that is Lv.4 or higher. It gets AP+1 during this battle.",
 		"traits": [
 			"Zeon"
 		],
@@ -2965,7 +2965,7 @@
 		"level": 3,
 		"link": "(Orb) Trait",
 		"name": "Strike Rouge",
-		"text": "[Activate･Main][Once per Turn]①：Choose 1 of your rested white Units with <Blocker>. Set it as active. It can't attack during this turn.",
+		"text": "[Activate･Main][Once per Turn]①: Choose 1 of your rested white Units with <Blocker>. Set it as active. It can't attack during this turn.",
 		"traits": [
 			"Triple Ship Alliance"
 		],
@@ -3209,7 +3209,7 @@
 		"level": 4,
 		"link": "[Suletta Mercury]",
 		"name": "Gundam Aerial (Mirasoul Flight Unit)",
-		"text": "[During Pair][Activate･Action][Once per Turn]②：Choose 1 enemy Unit. It gets AP-1 during this battle.",
+		"text": "[During Pair][Activate･Action][Once per Turn]②: Choose 1 enemy Unit. It gets AP-1 during this battle.",
 		"traits": [
 			"Academy"
 		],
@@ -3881,7 +3881,7 @@
 		"level": 1,
 		"link": "",
 		"name": "Side 7",
-		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main]Rest this Base：Choose 1 friendly Unit. It recovers 1 HP.",
+		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main]Rest this Base: Choose 1 friendly Unit. It recovers 1 HP.",
 		"traits": [
 			"Earth Federation",
 			"Stronghold"
@@ -3939,7 +3939,7 @@
 		"level": 2,
 		"link": "",
 		"name": "Gamow",
-		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Action]Rest this Base：Choose 1 friendly (ZAFT) Unit with 5 or more AP. It gains <Breach 3> during this battle.\n(When this Unit's attack destroys an enemy Unit, deal the specified amount of damage to the first card in that opponent's shield area.)",
+		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Action]Rest this Base: Choose 1 friendly (ZAFT) Unit with 5 or more AP. It gains <Breach 3> during this battle.\n(When this Unit's attack destroys an enemy Unit, deal the specified amount of damage to the first card in that opponent's shield area.)",
 		"traits": [
 			"ZAFT",
 			"Warship"
@@ -3996,7 +3996,7 @@
 		"level": 3,
 		"link": "",
 		"name": "13th Tactical Testing Sector",
-		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main]Rest this Base：If a friendly (Academy) Unit is in play, choose 1 enemy Unit. It gets AP-1 during this turn.",
+		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main]Rest this Base: If a friendly (Academy) Unit is in play, choose 1 enemy Unit. It gets AP-1 during this turn.",
 		"traits": [
 			"Academy",
 			"Stronghold"
@@ -4205,7 +4205,7 @@
 		"level": 4,
 		"link": "",
 		"name": "Moebius (Peacemaker Team)",
-		"text": "[Activate･Action]Destroy this Unit：Choose 1 enemy Base/enemy Shield this Unit is battling. Deal 6 damage to it.",
+		"text": "[Activate･Action]Destroy this Unit: Choose 1 enemy Base/enemy Shield this Unit is battling. Deal 6 damage to it.",
 		"traits": [
 			"Earth Alliance"
 		],
@@ -4891,7 +4891,7 @@
 		"level": 1,
 		"link": "",
 		"name": "Gaza C",
-		"text": "[Activate･Main]Rest this Unit：Destroy this and choose 1 enemy Unit that is Lv.5 or lower. Deal 1 damage to it.",
+		"text": "[Activate･Main]Rest this Unit: Destroy this and choose 1 enemy Unit that is Lv.5 or lower. Deal 1 damage to it.",
 		"traits": [
 			"Neo Zeon"
 		],
@@ -8886,7 +8886,7 @@
 		"level": 6,
 		"link": "[Üso Ewin]",
 		"name": "V-Dash Gundam",
-		"text": "<Breach 3> (When this Unit's attack destroys an enemy Unit, deal the specified amount of damage to the first card in that opponent's shield area.)\n[Activate･Main][Once per Turn]Rest 1 of your other (League Militaire) Units：Choose 1 enemy Unit with 4 or less HP. Rest it.",
+		"text": "<Breach 3> (When this Unit's attack destroys an enemy Unit, deal the specified amount of damage to the first card in that opponent's shield area.)\n[Activate･Main][Once per Turn]Rest 1 of your other (League Militaire) Units: Choose 1 enemy Unit with 4 or less HP. Rest it.",
 		"traits": [
 			"League Militaire",
 			"Victory Type"
@@ -10028,7 +10028,7 @@
 		"level": 7,
 		"link": "[Riddhe Marcenas]",
 		"name": "Unicorn Gundam 02 Banshee Norn (Destroy Mode)",
-		"text": "[During Link][Activate･Main]Exile 3 blue cards from your trash：Set this Unit as active. It can't choose the enemy player as its attack target during this turn.\n[Attack]All enemy Units get AP-1 during this turn.",
+		"text": "[During Link][Activate･Main]Exile 3 blue cards from your trash: Set this Unit as active. It can't choose the enemy player as its attack target during this turn.\n[Attack]All enemy Units get AP-1 during this turn.",
 		"traits": [
 			"Earth Federation"
 		],
@@ -10066,7 +10066,7 @@
 		"level": 5,
 		"link": "[Loran Cehack]",
 		"name": "∀ Gundam",
-		"text": "[Activate･Main][Once per Turn]①：Choose 1 Unit card with <Repair>/<Breach>/<First Strike>/<Support>/<High-Maneuver>/<Suppression>/<Blocker> from your trash. During this turn, this Unit gets AP+1 and all <Repair>/<Breach>/<First Strike>/<Support>/<High-Maneuver>/<Suppression>/<Blocker> on that Unit card.",
+		"text": "[Activate･Main][Once per Turn]①: Choose 1 Unit card with <Repair>/<Breach>/<First Strike>/<Support>/<High-Maneuver>/<Suppression>/<Blocker> from your trash. During this turn, this Unit gets AP+1 and all <Repair>/<Breach>/<First Strike>/<Support>/<High-Maneuver>/<Suppression>/<Blocker> on that Unit card.",
 		"traits": [
 			"Militia"
 		],
@@ -10180,7 +10180,7 @@
 		"level": 4,
 		"link": "(Militia) Trait/(Moonrace) Trait",
 		"name": "∀ Gundam",
-		"text": "[Activate･Main][Once per Turn]①：This Unit gets AP+2 during this turn.",
+		"text": "[Activate･Main][Once per Turn]①: This Unit gets AP+2 during this turn.",
 		"traits": [
 			"Militia"
 		],
@@ -10988,7 +10988,7 @@
 		"level": 4,
 		"link": "",
 		"name": "Jaburo",
-		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main][Once per Turn]Rest 1 of your (Earth Federation) Units：Choose 1 enemy Unit that is Lv.3 or lower. Rest it.",
+		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main][Once per Turn]Rest 1 of your (Earth Federation) Units: Choose 1 enemy Unit that is Lv.3 or lower. Rest it.",
 		"traits": [
 			"Earth Federation",
 			"Stronghold"
@@ -11045,7 +11045,7 @@
 		"level": 4,
 		"link": "",
 		"name": "Trinity Warship",
-		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main][Once per Turn]①, rest 1 friendly (CB) Unit：Choose 1 enemy Unit that is Lv.5 or lower. Deal 1 damage to it.",
+		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main][Once per Turn]①, rest 1 friendly (CB) Unit: Choose 1 enemy Unit that is Lv.5 or lower. Deal 1 damage to it.",
 		"traits": [
 			"CB",
 			"Warship"
@@ -11141,7 +11141,7 @@
 		"level": 4,
 		"link": "",
 		"name": "Industrial 7",
-		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main][Once per Turn]Exile 1 Command card from your trash：Choose 1 enemy Unit. It gets AP-1 during this turn.",
+		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main][Once per Turn]Exile 1 Command card from your trash: Choose 1 enemy Unit. It gets AP-1 during this turn.",
 		"traits": [
 			"Civilian",
 			"Stronghold"
@@ -11160,7 +11160,7 @@
 		"level": 6,
 		"link": "[Üso Ewin]",
 		"name": "V2 Gundam",
-		"text": "<Repair 2> (At the end of your turn, this Unit recovers the specified number of HP.)\n[Activate･Main][Once per Turn]Rest 2 of your Units：Set this Unit as active.",
+		"text": "<Repair 2> (At the end of your turn, this Unit recovers the specified number of HP.)\n[Activate･Main][Once per Turn]Rest 2 of your Units: Set this Unit as active.",
 		"traits": [
 			"League Militaire",
 			"Victory Type"
@@ -11544,7 +11544,7 @@
 		"level": 6,
 		"link": "[Asemu Asuno]",
 		"name": "Gundam AGE-2 Double Bullet",
-		"text": "[Activate･Action][Once per Turn]①：This Unit gets AP+4 during this battle.\n[Once per Turn]When this Unit receives enemy damage, if you have an (Earth Federation) Pilot in play, reduce it by 2.",
+		"text": "[Activate･Action][Once per Turn]①: This Unit gets AP+4 during this battle.\n[Once per Turn]When this Unit receives enemy damage, if you have an (Earth Federation) Pilot in play, reduce it by 2.",
 		"traits": [
 			"Earth Federation",
 			"AGE System"
@@ -11564,7 +11564,7 @@
 		"level": 6,
 		"link": "(Academy) Trait",
 		"name": "Gundam Schwarzette",
-		"text": "<Breach 3> (During your turn, when this Unit destroys an enemy Unit with battle damage, deal the specified amount of damage to the first card in that opponent's shield area.)\n[Activate･Action]Exile 2 Command cards in your trash from the game：During this battle, when this Unit receives enemy damage, reduce it by 2.",
+		"text": "<Breach 3> (During your turn, when this Unit destroys an enemy Unit with battle damage, deal the specified amount of damage to the first card in that opponent's shield area.)\n[Activate･Action]Exile 2 Command cards in your trash from the game: During this battle, when this Unit receives enemy damage, reduce it by 2.",
 		"traits": [
 			"Academy"
 		],
@@ -11877,7 +11877,7 @@
 		"level": 7,
 		"link": "(Trinity) Trait",
 		"name": "Gundam Throne Eins (GN High Mega Launcher)",
-		"text": "[During Link]This Unit gains <Suppression>.\n(Damage to Shields by an attack is dealt to the first 2 cards simultaneously.)\n[Activate･Main][Once per Turn]Rest 3 of your (CB) Units：Choose 1 enemy Unit. Deal 4 damage to it.",
+		"text": "[During Link]This Unit gains <Suppression>.\n(Damage to Shields by an attack is dealt to the first 2 cards simultaneously.)\n[Activate･Main][Once per Turn]Rest 3 of your (CB) Units: Choose 1 enemy Unit. Deal 4 damage to it.",
 		"traits": [
 			"CB",
 			"Trinity"
@@ -13438,7 +13438,7 @@
 		"level": 3,
 		"link": "",
 		"name": "Ra Cailum",
-		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main]Rest this Base：Choose 1 friendly (Londo Bell) Unit. During this turn, when it receives enemy damage, reduce it by 1.",
+		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main]Rest this Base: Choose 1 friendly (Londo Bell) Unit. During this turn, when it receives enemy damage, reduce it by 1.",
 		"traits": [
 			"Earth Federation",
 			"Londo Bell",
@@ -13458,7 +13458,7 @@
 		"level": 6,
 		"link": "",
 		"name": "Quiet Zero",
-		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main][Once per Turn]②：If you have a Unit with \"Gundam Aerial\" in its card name that is Lv.5 or higher in play, deploy 1 [Gundnode]((Quiet Zero)･AP2･HP2･<Breach 1>) Unit token.",
+		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main][Once per Turn]②: If you have a Unit with \"Gundam Aerial\" in its card name that is Lv.5 or higher in play, deploy 1 [Gundnode]((Quiet Zero)･AP2･HP2･<Breach 1>) Unit token.",
 		"traits": [
 			"Quiet Zero",
 			"Stronghold"
@@ -13497,7 +13497,7 @@
 		"level": 3,
 		"link": "",
 		"name": "Gundam Fight",
-		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main]Rest this Base：If a friendly (MF) Link Unit is in play, choose 1 friendly Unit. It gets AP+2 during this turn.",
+		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main]Rest this Base: If a friendly (MF) Link Unit is in play, choose 1 friendly Unit. It gets AP+2 during this turn.",
 		"traits": [
 			"Stronghold"
 		],
@@ -13515,7 +13515,7 @@
 		"level": 4,
 		"link": "",
 		"name": "Axis",
-		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main]Rest this Base：If one of your Units has been destroyed by one of your (Neo Zeon) card's effects during this turn, deploy 1 (Neo Zeon) Unit card that is Lv.3 or lower from your hand.",
+		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main]Rest this Base: If one of your Units has been destroyed by one of your (Neo Zeon) card's effects during this turn, deploy 1 (Neo Zeon) Unit card that is Lv.3 or lower from your hand.",
 		"traits": [
 			"Neo Zeon",
 			"Stronghold"
@@ -13977,7 +13977,7 @@
 		"level": 3,
 		"link": "",
 		"name": "White Base",
-		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main][Once per Turn]②：Deploy 1 [Gundam]((White Base Team)･AP3･HP3) Unit token if you have no Units in play, deploy 1 [Guncannon]((White Base Team)･AP2･HP2) Unit token if you have only 1 Unit in play, or deploy 1 [Guntank]((White Base Team)･AP1･HP1) Unit token if you have 2 or more Units in play.",
+		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main][Once per Turn]②: Deploy 1 [Gundam]((White Base Team)･AP3･HP3) Unit token if you have no Units in play, deploy 1 [Guncannon]((White Base Team)･AP2･HP2) Unit token if you have only 1 Unit in play, or deploy 1 [Guntank]((White Base Team)･AP1･HP1) Unit token if you have 2 or more Units in play.",
 		"traits": [
 			"Earth Federation",
 			"White Base Team",
@@ -13998,7 +13998,7 @@
 		"level": 2,
 		"link": "",
 		"name": "Asticassia School of Technology, Earth House",
-		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main]Rest this Base：All friendly Link Units get AP+1 during this turn.",
+		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main]Rest this Base: All friendly Link Units get AP+1 during this turn.",
 		"traits": [
 			"Academy",
 			"Stronghold"
@@ -14110,7 +14110,7 @@
 		"level": 5,
 		"link": "[Zechs Merquise]",
 		"name": "Tallgeese",
-		"text": "[Activate･Main][Once per Turn]④：Set this Unit as active.",
+		"text": "[Activate･Main][Once per Turn]④: Set this Unit as active.",
 		"traits": [
 			"OZ"
 		],
@@ -14837,7 +14837,7 @@
 		"level": 3,
 		"link": "",
 		"name": "Archangel",
-		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main][Once per Turn]②：Choose 1 friendly Unit with <Blocker>. Set it as active. It can't attack during this turn.",
+		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main][Once per Turn]②: Choose 1 friendly Unit with <Blocker>. Set it as active. It can't attack during this turn.",
 		"traits": [
 			"Earth Alliance",
 			"Warship"
@@ -14857,7 +14857,7 @@
 		"level": 3,
 		"link": "",
 		"name": "Vesalius",
-		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main]Rest this Base：Choose 1 friendly Unit. It gets AP+1 during this turn.",
+		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main]Rest this Base: Choose 1 friendly Unit. It gets AP+1 during this turn.",
 		"traits": [
 			"ZAFT",
 			"Warship"
@@ -14916,7 +14916,7 @@
 		"level": 1,
 		"link": "",
 		"name": "CGS Mobile Worker",
-		"text": "[Activate･Main]Rest this Unit：Choose 1 of your Units. Deal 1 damage to it. It gets AP+1 during this turn.",
+		"text": "[Activate･Main]Rest this Unit: Choose 1 of your Units. Deal 1 damage to it. It gets AP+1 during this turn.",
 		"traits": [
 			"Tekkadan"
 		],
@@ -15127,7 +15127,7 @@
 		"level": 3,
 		"link": "",
 		"name": "Isaribi",
-		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main]Rest this Base：Choose 1 of your damaged Units. It gets AP+2 during this turn.",
+		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main]Rest this Base: Choose 1 of your damaged Units. It gets AP+2 during this turn.",
 		"traits": [
 			"Tekkadan",
 			"Warship"
@@ -15376,7 +15376,7 @@
 		"level": 3,
 		"link": "",
 		"name": "Clan Battle",
-		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main]Rest this Base：If a friendly (Clan) Link Unit is in play, choose 1 friendly Unit. It gets AP+2 during this turn.",
+		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main]Rest this Base: If a friendly (Clan) Link Unit is in play, choose 1 friendly Unit. It gets AP+2 during this turn.",
 		"traits": [
 			"Clan",
 			"Stronghold"
@@ -15939,7 +15939,7 @@
 		"level": 3,
 		"link": "",
 		"name": "Davao",
-		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main][Once per Turn]②：Choose 1 of your Units. It recovers 2 HP.",
+		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main][Once per Turn]②: Choose 1 of your Units. It recovers 2 HP.",
 		"traits": [
 			"Earth Federation",
 			"Stronghold"
@@ -15958,7 +15958,7 @@
 		"level": 3,
 		"link": "[Shinn Asuka]",
 		"name": "Impulse Gundam",
-		"text": "[Activate･Main]②, return this Unit to the bottom of its owner's deck：Choose 1 Unit card with \"Impulse Gundam\" in its card name that is Lv.4 or higher from your trash. Deploy it.",
+		"text": "[Activate･Main]②, return this Unit to the bottom of its owner's deck: Choose 1 Unit card with \"Impulse Gundam\" in its card name that is Lv.4 or higher from your trash. Deploy it.",
 		"traits": [
 			"ZAFT",
 			"Minerva Squad"
@@ -16827,7 +16827,7 @@
 		"level": 6,
 		"link": "[Marida Cruz]",
 		"name": "Unicorn Gundam 02 Banshee (Destroy Mode)",
-		"text": "[During Pair][Activate･Main]Exile 4 cards in your trash from the game：This Unit gains <First Strike> during this turn.\n[Activate･Action]Exile 4 cards in your trash from the game：This Unit gains <Suppression> during this battle.",
+		"text": "[During Pair][Activate･Main]Exile 4 cards in your trash from the game: This Unit gains <First Strike> during this turn.\n[Activate･Action]Exile 4 cards in your trash from the game: This Unit gains <Suppression> during this battle.",
 		"traits": [
 			"Earth Federation"
 		],
@@ -16968,7 +16968,7 @@
 		"level": 3,
 		"link": "",
 		"name": "Wise Leader's Pride",
-		"text": "[Action]Choose 1 friendly Unit. It gains the following effect during this battle：\n■When this Unit destroys an enemy Unit with battle damage, choose 1 enemy Unit with 2 or less AP. Destroy it.\n[Pilot][M'Quve]",
+		"text": "[Action]Choose 1 friendly Unit. It gains the following effect during this battle: \n■When this Unit destroys an enemy Unit with battle damage, choose 1 enemy Unit with 2 or less AP. Destroy it.\n[Pilot][M'Quve]",
 		"traits": [
 			"Zeon"
 		],
@@ -16984,7 +16984,7 @@
 		"level": 4,
 		"link": "",
 		"name": "Two Unicorns",
-		"text": "[Action]When playing this card, choose 1 of the following effects and activate it：\n■Choose 1 enemy Unit that is Lv.2 or lower. Destroy it.\n■Choose 1 friendly Unit and 1 enemy Unit that is Lv.5 or higher. Deal 2 damage to them.",
+		"text": "[Action]When playing this card, choose 1 of the following effects and activate it:\n■Choose 1 enemy Unit that is Lv.2 or lower. Destroy it.\n■Choose 1 friendly Unit and 1 enemy Unit that is Lv.5 or higher. Deal 2 damage to them.",
 		"traits": [],
 		"type": "COMMAND",
 		"zones": []
@@ -16998,7 +16998,7 @@
 		"level": 3,
 		"link": "",
 		"name": "Libra",
-		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main]Rest this Base：If a friendly Unit paired with a Pilot has destroyed an enemy Unit with battle damage this turn, choose 1 enemy Unit that is Lv.4 or lower. Deal 1 damage to it.",
+		"text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Activate･Main]Rest this Base: If a friendly Unit paired with a Pilot has destroyed an enemy Unit with battle damage this turn, choose 1 enemy Unit that is Lv.4 or lower. Deal 1 damage to it.",
 		"traits": [
 			"White Fang",
 			"Warship"
@@ -17017,7 +17017,7 @@
 		"level": 7,
 		"link": "[Haman Karn]",
 		"name": "Qubeley",
-		"text": "[Once per Turn]During your turn, when you pair a Pilot with one of your Units, deploy 1 to 2 [Bit / Funnel]((Long-Range Weapon)･AP2･HP2･This Unit can't be paired with a Pilot or attack) Unit tokens.\n[Activate･Main][Once per Turn]①：Choose 1 of your Unit tokens and 1 enemy Unit. Begin a battle between them and only perform the damage step.",
+		"text": "[Once per Turn]During your turn, when you pair a Pilot with one of your Units, deploy 1 to 2 [Bit / Funnel]((Long-Range Weapon)･AP2･HP2･This Unit can't be paired with a Pilot or attack) Unit tokens.\n[Activate･Main][Once per Turn]①: Choose 1 of your Unit tokens and 1 enemy Unit. Begin a battle between them and only perform the damage step.",
 		"traits": [
 			"Neo Zeon"
 		],
@@ -17113,7 +17113,7 @@
 		"level": 6,
 		"link": "[Suletta Mercury]",
 		"name": "Gundam Aerial",
-		"text": "[During Pair][Attack]If you are attacking the enemy player, choose 1 enemy Unit. Deal 2 damage to it.\n[Activate･Action][Once per Turn]Rest 1 friendly Unit：Choose 1 enemy Unit that is Lv.4 or lower. Deal 1 damage to it.",
+		"text": "[During Pair][Attack]If you are attacking the enemy player, choose 1 enemy Unit. Deal 2 damage to it.\n[Activate･Action][Once per Turn]Rest 1 friendly Unit: Choose 1 enemy Unit that is Lv.4 or lower. Deal 1 damage to it.",
 		"traits": [
 			"Academy"
 		],
@@ -17190,7 +17190,7 @@
 		"level": 5,
 		"link": "(Newtype) Trait",
 		"name": "Red Gundam (0079)",
-		"text": "[Activate･Main][Once per Turn]Destroy 1 friendly Unit token：This Unit gains <Breach 3> during this turn.",
+		"text": "[Activate･Main][Once per Turn]Destroy 1 friendly Unit token: This Unit gains <Breach 3> during this turn.",
 		"traits": [
 			"Zeon"
 		],
@@ -17534,7 +17534,7 @@
 		"level": 4,
 		"link": "",
 		"name": "Natural Talent",
-		"text": "[Burst]Choose 1 enemy Unit. It gets AP-3 during this turn.\n[Main]/[Action]When playing this card, choose 1 of the following effects and activate it：\n■Choose 1 to 2 enemy Units with 3 or less HP. Rest them.\n■Choose 1 enemy Unit. It gets AP-3 during this turn.",
+		"text": "[Burst]Choose 1 enemy Unit. It gets AP-3 during this turn.\n[Main]/[Action]When playing this card, choose 1 of the following effects and activate it:\n■Choose 1 to 2 enemy Units with 3 or less HP. Rest them.\n■Choose 1 enemy Unit. It gets AP-3 during this turn.",
 		"traits": [],
 		"type": "COMMAND",
 		"zones": []
