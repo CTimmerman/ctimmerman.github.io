@@ -3,7 +3,7 @@ onbeforeunload = () => false
 const BANLIST = ["GD01-020"]
 const BANNED_PAIRS = [["ST01-010", "ST05-010"], ["GD01-008", "GD05-015"]]
 const RESTRICTED = { "ST02-016": 2 }
-const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 11-22"
+const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 11-30"
 document.title = TITLE
 let zoomed = ""
 
@@ -483,6 +483,7 @@ async function honeDeck() {
 			decks[decki] = decklist
 			continue
 		}
+		// better
 		upgrades = parseInt(nhone.value)
 		let mleft = mspent / i * (upgrades - i)
 		let eta = `${mleft.toFixed(2)}m`
@@ -491,7 +492,7 @@ async function honeDeck() {
 			mleft = mleft % 60
 			eta = `${hleft}h ${mleft.toFixed(2)}m`
 		}
-		log(`⚔️${i}/${upgrades} upgrades on ${new Date()} in ${mspent.toFixed(2)}m. ETA ${eta}`, true, true, true)
+		log(`⚔️${i}/${upgrades} upgrade attempts on ${new Date()} in ${mspent.toFixed(2)}m. ETA ${eta}`, true, true, true)
 		p1deck.value = [...p1deck.options].filter(o => o.innerText === "Custom deck 3")[0].value
 	}
 	p1deck.value = [...p1deck.options].filter(o => o.innerText === deckname)[0].value
