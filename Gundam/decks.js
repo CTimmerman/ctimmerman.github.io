@@ -491,45 +491,37 @@ https://exburst.dev/gundam/deck/152946
 2 ST02-016 BL3C3 Corsica Base
 4 GD05-105 BL2C1 Exclusively Defense-Oriented Policy
 4 ST01-005 BL2C1 GM
-3 GD01-008 BL2C1 Guntank
+4 GD01-008 BL2C1 Guntank
 4 ST03-008 GL2C1 Zaku Ⅱ
 1 GD04-031 GL2C2 Heindree
 4 GD04-028 GL3C1 Zakrello
-3 ST03-006 GL3C2 Char's Zaku Ⅱ
+2 ST03-006 GL3C2 Char's Zaku Ⅱ
 1 EB01-032 GL3C2 Gundam Ez8 High Mobility Custom
 4 GD01-018 BL3C2 ReZEL
-3 GD01-030 GL3C2 Rick Dom
+4 GD01-030 GL3C2 Rick Dom
 2 GD04-010 BL4C2 Gaplant
-3 GD01-033 GL4C2 Gundam Deathscythe
-2 GD02-006 BL5C3 Forbidden Gundam
-1 GD04-032 GL5C3 Xavier's Gyan Hakuji-Packs (GQ)
-1 GD04-006 BL6C4 V-Dash Gundam
-3 ST02-001 GL6C4 Wing Gundam
+1 GD01-033 GL4C2 Gundam Deathscythe
+4 GD02-006 BL5C3 Forbidden Gundam
+4 ST02-001 GL6C4 Wing Gundam
 1 GD03-005 BL6C5 Kshatriya Besserung`,
 	`# Cees's AI (BP)
-1 GD04-121 BL3C1 Reineforce Jr.
 2 ST02-016 BL3C3 Corsica Base
 2 ST05-014 PL4C2 Fatal Strike
-3 GD01-100 BL4C3 A Show of Resolve
-1 ST05-010 PL4C1 Mikazuki Augus
-1 GD01-088 BL5C1 Banagher Links
-4 ST05-004 PL2C1 Graze Custom
+4 GD01-100 BL4C3 A Show of Resolve
+3 GD01-088 BL5C1 Banagher Links
+2 ST05-004 PL2C1 Graze Custom
 4 GD05-050 PL2C1 Gundam Exia Repair
-1 GD03-068 PL3C2 Gundam Hajiroboshi
+4 GD03-068 PL3C2 Gundam Hajiroboshi
 4 ST05-006 PL3C2 Hyakuren
-4 GD01-018 BL3C2 ReZEL
-1 EB01-016 BL3C2 Tornado Gundam
+2 GD01-018 BL3C2 ReZEL
 4 GD02-068 PL4C2 Gundam Barbatos 3rd Form
 1 GD03-056 PL4C2 Gundam Barbatos Adapt
-2 GD03-055 PL4C2 Gundam Hajiroboshi (2nd Form)
-1 GD05-010 BL4C2 Kira's Strike Rouge
+4 GD03-055 PL4C2 Gundam Hajiroboshi (2nd Form)
 2 GD02-019 BL4C2 Raider Gundam (MA Mode)
-2 ST09-007 PL5C3 Blast Impulse Gundam
+4 ST09-007 PL5C3 Blast Impulse Gundam
 3 GD02-006 BL5C3 Forbidden Gundam
-1 GD02-055 PL5C4 Gundam Gusion Rebake
-2 GD03-003 BL6C4 Messala
-1 GD03-005 BL6C5 Kshatriya Besserung
-3 GD03-050 PL7C6 Gundam Barbatos Lupus`,
+3 GD03-003 BL6C4 Messala
+2 GD03-005 BL6C5 Kshatriya Besserung`,
 	`# Cees's AI (BR)
 1 GD02-126 RL3C1 Shuji's Hideout
 1 ST04-016 RL3C1 Vesalius
@@ -610,22 +602,20 @@ https://exburst.dev/gundam/deck/152946
 4 GD01-027 GL7C5 Big Zam`,
 	`# Cees's AI (GR)
 4 ST03-016 GL3C2 Falmel
-1 GD01-111 RL3C2 Battle of Aces
-1 GD05-110 RL4C1 Darkness Finger
+2 GD05-110 RL4C1 Darkness Finger
 4 GD05-085 GL5C1 Amuro Ray
 4 GD02-047 RL1C1 Gaza C
 4 GD01-035 GL2C1 Zaku Ⅱ
 4 ST03-006 GL3C2 Char's Zaku Ⅱ
-3 EB01-032 GL3C2 Gundam Ez8 High Mobility Custom
-3 ST08-005 RL3C2 Messer Type-F02 Minelayer
+4 EB01-032 GL3C2 Gundam Ez8 High Mobility Custom
+4 ST08-005 RL3C2 Messer Type-F02 Minelayer
 1 GD01-030 GL3C2 Rick Dom
 1 GD03-047 RL4C2 DINN (Commander Type)
-2 GD01-034 GL4C2 Gundam Heavyarms
+3 GD01-034 GL4C2 Gundam Heavyarms
 4 GD01-051 RL4C2 Kshatriya
-3 ST06-006 GL4C2 Red Gundam
-1 GD02-046 RL4C2 Sayla's Light-Type Guncannon
+2 ST06-006 GL4C2 Red Gundam
 3 GD04-027 GL5C3 Bigro
-3 GD03-035 RL6C4 GFreD
+2 GD03-035 RL6C4 GFreD
 4 ST02-001 GL6C4 Wing Gundam`,
 	`# Cees's AI (GW)
 4 ST03-016 GL3C2 Falmel
@@ -648,17 +638,15 @@ https://exburst.dev/gundam/deck/152946
 1 ST05-015 PL3C1 Isaribi
 2 GD05-129 PL4C1 Axis
 2 ST09-009 PL4C3 Giant Killing
-1 GD02-111 PL5C4 Decisive Last Resort
+2 GD02-111 PL5C4 Decisive Last Resort
 4 ST05-010 PL4C1 Mikazuki Augus
 1 GD03-094 PL5C1 Zeheart Galette
 4 ST05-004 PL2C1 Graze Custom
-1 GD05-050 PL2C1 Gundam Exia Repair
 3 GD02-054 PL3C2 Gundam Barbatos 1st Form
 3 GD03-068 PL3C2 Gundam Hajiroboshi
 4 ST05-006 PL3C2 Hyakuren
-1 GD03-065 PL3C2 Zedas M
 2 GD02-062 PL4C2 Amida's Hyakuren
-3 ST05-002 PL4C2 Gundam Barbatos 2nd Form
+4 ST05-002 PL4C2 Gundam Barbatos 2nd Form
 4 GD02-068 PL4C2 Gundam Barbatos 3rd Form
 4 GD03-056 PL4C2 Gundam Barbatos Adapt
 2 GD05-056 PL4C2 Rezin's Geara Doga
@@ -666,30 +654,21 @@ https://exburst.dev/gundam/deck/152946
 4 GD03-050 PL7C6 Gundam Barbatos Lupus`,
 	`# Cees's AI (PR)
 2 GD02-126 RL3C1 Shuji's Hideout
-1 ST04-016 RL3C1 Vesalius
-3 GD01-111 RL3C2 Battle of Aces
-1 ST05-010 PL4C1 Mikazuki Augus
-3 GD03-094 PL5C1 Zeheart Galette
-3 GD05-050 PL2C1 Gundam Exia Repair
+1 GD01-111 RL3C2 Battle of Aces
+2 ST05-010 PL4C1 Mikazuki Augus
+4 GD03-094 PL5C1 Zeheart Galette
+4 GD05-050 PL2C1 Gundam Exia Repair
 1 GD05-062 PL2C1 Hobby Hizack
-1 GD05-043 RL2C2 Neros Gundam
-1 GD02-063 PL3C2 Gundam Airmaster (Fighter Mode)
-1 GD03-068 PL3C2 Gundam Hajiroboshi
-1 ST05-006 PL3C2 Hyakuren
+3 ST05-006 PL3C2 Hyakuren
 4 ST08-005 RL3C2 Messer Type-F02 Minelayer
 4 GD02-062 PL4C2 Amida's Hyakuren
-2 ST05-002 PL4C2 Gundam Barbatos 2nd Form
+3 ST05-002 PL4C2 Gundam Barbatos 2nd Form
 4 GD02-068 PL4C2 Gundam Barbatos 3rd Form
-1 GD03-056 PL4C2 Gundam Barbatos Adapt
-3 GD01-051 RL4C2 Kshatriya
-1 GD02-059 PL4C3 Gundam Airmaster
-1 ST09-007 PL5C3 Blast Impulse Gundam
-1 GD03-066 PL5C3 Gundam Barbatos 5th Form (Ground Type)
-1 GD04-055 PL5C3 Heine's Gouf Ignited
+4 GD03-056 PL4C2 Gundam Barbatos Adapt
+4 GD01-051 RL4C2 Kshatriya
 4 GD02-055 PL5C4 Gundam Gusion Rebake
-1 GD03-035 RL6C4 GFreD
-4 GD03-050 PL7C6 Gundam Barbatos Lupus
-1 GD03-034 RL8C7 GQuuuuuuX (Omega Psycommu)`,
+2 GD03-035 RL6C4 GFreD
+4 GD03-050 PL7C6 Gundam Barbatos Lupus`,
 	`# Cees's AI (PW)
 1 GD04-128 PL4C1 Armory One
 4 ST04-012 WL4C2 Striker Pack
@@ -712,6 +691,23 @@ https://exburst.dev/gundam/deck/152946
 1 GD01-068 WL5C3 Perfect Strike Gundam
 4 GD01-066 WL7C5 Justice Gundam
 4 EB01-041 WL7C6 Strike Freedom Gundam (EX)`,
+	`# Cees's AI (R)
+3 GD02-126 RL3C1 Shuji's Hideout
+1 ST03-015 RL3C2 Rewloola
+3 GD03-092 RL4C1 Nyaan
+4 GD02-091 RL5C1 Haman Karn
+3 GD01-060 RL2C1 Zaku Mariner
+4 GD01-056 RL3C2 Geara Doga (Sleeves)
+4 ST08-005 RL3C2 Messer Type-F02 Minelayer
+3 GD03-047 RL4C2 DINN (Commander Type)
+4 GD01-051 RL4C2 Kshatriya
+4 GD02-046 RL4C2 Sayla's Light-Type Guncannon
+4 GD04-040 RL4C2 Schuzrum-Galluss
+3 GD01-052 RL4C3 Geara Zulu (Guards Type)
+4 GD05-035 RL5C3 Dragon Gundam
+4 GD03-035 RL6C4 GFreD
+1 ST03-001 RL6C5 Sinanju
+1 GD03-034 RL8C7 GQuuuuuuX (Omega Psycommu)`,
 	`# Cees's AI (RW)
 3 GD03-127 RL6C1 Jachin Due
 4 ST04-012 WL4C2 Striker Pack
@@ -730,29 +726,22 @@ https://exburst.dev/gundam/deck/152946
 4 GD01-066 WL7C5 Justice Gundam
 4 EB01-041 WL7C6 Strike Freedom Gundam (EX)`,
 	`# Cees's AI (W)
-4 GD05-130 WL2C1 Presidential Office
 1 GD01-130 WL3C1 13th Tactical Testing Sector
 4 ST04-012 WL4C2 Striker Pack
 4 ST10-012 WL4C1 Mark Guilder
 4 GD02-097 WL5C1 Kamille Bidan
-1 GD05-077 WL2C1 Leo
 1 GD01-075 WL3C2 Darilbalde
-2 GD02-082 WL3C2 Gaelio's Schwalbe Graze
-1 EB01-054 WL3C2 Gaplant TR-5 "Hrairoo" Unit 1
+3 EB01-054 WL3C2 Gaplant TR-5 "Hrairoo" Unit 1
 4 EB01-056 WL3C2 Gundam Geminass 01
-1 GD01-076 WL3C2 Michaelis
-1 GD02-079 WL3C2 Rick Dias
+4 GD02-079 WL3C2 Rick Dias
 1 EB01-046 WL3C2 Striker Custom (EX)
-1 GD05-076 WL4C2 Bolt Gundam
+4 GD05-076 WL4C2 Bolt Gundam
 4 ST01-007 WL4C2 Gundam Aerial (Bit on Form)
-2 GD02-071 WL4C3 Gundam Mk-II (AEUG)
-1 EB01-043 WL5C3 Blue Destiny Unit-1 (EX)
-2 GD02-072 WL5C3 Hyaku-Shiki
-1 GD01-068 WL5C3 Perfect Strike Gundam
-1 GD04-068 WL5C3 Silver Bullet
+3 GD02-072 WL5C3 Hyaku-Shiki
+3 GD01-068 WL5C3 Perfect Strike Gundam
 4 GD01-066 WL7C5 Justice Gundam
 4 EB01-041 WL7C6 Strike Freedom Gundam (EX)
-1 EB01-042 WL8C7 Psycho Haro (EX)`,
+2 EB01-042 WL8C7 Psycho Haro (EX)`,
 	`# Cees's AI Titans (B)
 3 GD03-123 Jupitris
 3 GD04-122 Jaburo

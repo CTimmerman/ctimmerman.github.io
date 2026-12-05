@@ -13,6 +13,7 @@
 		select {
 			--fgcolor: white;
 			--bgcolor: black;
+			--tbgcolor: #000000dd;
 			--WHITE: #ffffff;
 			--BLUE: #0077bb;
 			--PURPLE: #764A92;
@@ -87,7 +88,7 @@
 			position: absolute;
 			scrollbar-width: thin;
 			color: var(--fgcolor);
-			background-color: #08080888;
+			background-color: var(--tbgcolor);
 			top: 70vmin;
 			left: 80vmin;
 			width: 30vmin;
@@ -110,7 +111,7 @@
 			height: 100vmin;
 			overflow-y: scroll;
 			scrollbar-width: thin;
-			background-color: #08080888;
+			background-color: var(--tbgcolor);
 			border: 1px solid grey;
 		}
 
@@ -119,7 +120,7 @@
 		}
 
 		#dtimeleft {
-			background-color: #08080888;
+			background-color: var(--tbgcolor);
 			border: 4px solid yellow;
 			display: none;
 			padding: 5px;
@@ -167,7 +168,7 @@
 			text-align: center;
 			overflow: auto;
 			transition: 0.1s;
-			background-color: #08080888;
+			background-color: var(--tbgcolor);
 			border: 1px solid grey;
 			scrollbar-color: var(--fgcolor) var(--bgcolor);
 			scrollbar-width: thin;
@@ -205,7 +206,7 @@
 		.open {
 			width: auto !important;
 			height: auto !important;
-			background-color: #08080888;
+			background-color: var(--tbgcolor);
 			border: 1px solid grey !important;
 			padding: 0.5em;
 		}
@@ -222,7 +223,7 @@
 			height: 13.96vmin;
 			font-size: small;
 			text-align: center;
-			text-shadow: 1px 1px #08080888;
+			text-shadow: 1px 1px var(--tbgcolor);
 			transition: 0.1s;
 		}
 

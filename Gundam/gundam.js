@@ -3,7 +3,7 @@ onbeforeunload = () => false
 const BANLIST = ["GD01-020"]
 const BANNED_PAIRS = [["ST01-010", "ST05-010"], ["GD01-008", "GD05-015"]]
 const RESTRICTED = { "ST02-016": 2 }
-const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 11-30"
+const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 12-05"
 document.title = TITLE
 let zoomed = ""
 
@@ -315,8 +315,8 @@ function compareDecks() {
 	let i1 = 0
 	let i2 = 0
 	while (i1 < 1000) {
-		const L1 = deck1[i1]
-		const L2 = deck2[i2]
+		const L1 = deck1[i1] || ""
+		const L2 = deck2[i2] || ""
 		if (!L1 && !L2) break
 		if (L1 && L1[0] === "#") {
 			++i1
@@ -326,7 +326,7 @@ function compareDecks() {
 			++i2
 			continue
 		}
-		if (L1.trim() !== L2.trim()) log(`${L1} !== ${L2}`)
+		if (L1.trim() !== L2.trim()) log(`${L1} ≠ ${L2}`)
 		++i1
 		++i2
 	}
@@ -387,7 +387,7 @@ async function mutateDeck() {
 			lastline = i
 			count += d
 			lines[i] = `${count} ${id} ${rest.join(" ")}`
-			let change = `${oldcount} -> ${lines[i]}`
+			let change = `${oldcount} ➜ ${lines[i]}`
 			log(change)
 			changelog.push(change)
 			dl = lines.join("\n")
@@ -441,6 +441,32 @@ async function mutateDeck() {
 	return better
 }
 
+function eta(s) {
+	let rv = ""
+	let d = 0
+	let h = 0
+	let m = 0
+	let hour = 60 * 60
+	let day = 24 * hour
+	if (s >= day) {
+		d = Math.floor(s / day)
+		s = s % day
+		rv += `${d}d `
+	}
+	if (s >= hour) {
+		h = Math.floor(s / hour)
+		s = s % hour
+		rv += `${h}h `
+	}
+	let minute = 60
+	if (s >= minute) {
+		m = Math.floor(s / minute)
+		s = s % 60
+		rv += `${m}m `
+	}
+	rv += `${s.toFixed(2)}s`
+	return rv
+}
 /** Autoupgrade deck as custom deck 3.
  * 
  * 2 changes per mutant, 200 games, 127% treshold:
@@ -452,52 +478,43 @@ async function honeDeck() {
 	const deckname = p1deck.options[p1deck.selectedIndex].text
 	const hone_start = new Date()
 	let better = false
-	log(`⚔️Honing ${deckname} x${upgrades} ${hone_start}, ETA ${upgrades * 8}m`, true, true, true)
+	if (window.autoexpandcolor.checked) {
+		let [decklist, decki] = decklist_get(p1deck.options[p1deck.selectedIndex].text)
+		let [fulldeck, alerts, _] = parseDecklist(decklist)
+		let colors = new Set()
+		fulldeck.forEach(c => colors.add(c.color))
+		let added = 0
+		for (let color of colors) {
+			let colorcards = findCards("color:" + color)
+			log(`Adding up to ${colorcards.length} ${color} cards`, true, true, true)
+			for (let [id, card] of colorcards) {
+				if (!inStr(decklist, id)) {
+					decklist += "\n0 " + id
+					added += 1
+				}
+			}
+		}
+		log(`Added ${added} cards`, true, true, true)
+		decks[decki] = decklist
+	}
+	log(`⚔️Honing ${deckname} x${upgrades} ${hone_start}, ETA ${eta(upgrades * 8 * 60)}`, true, true, true)
 	for (var i = 1; !window.stop && i <= upgrades; ++i) {
 		bhone.innerHTML = `<span class="rotY">⚔️</span>Honing P1 deck ${i}`
 		better = await mutateDeck()
-		const mspent = (new Date() - hone_start) / 60000
+		const sspent = (new Date() - hone_start) / 1000
 		if (!better) {
-			log(`✅${deckname} seems optimal after ${i - 1} upgrades in ${mspent.toFixed(2)}m. Try adding 0-count cards to consider.`, true, true, true)
-			if (!window.autoexpandcolor.checked) break
-			let [decklist, decki] = decklist_get(p1deck.options[p1deck.selectedIndex].text)
-			let [fulldeck, alerts, _] = parseDecklist(decklist)
-			let colors = new Set()
-			fulldeck.forEach(c => colors.add(c.color))
-			let added = 0
-			for (let color of colors) {
-				let colorcards = findCards("color:" + color)
-				log(`Adding up to ${colorcards.length} ${color} cards`, true, true, true)
-				for (let [id, card] of colorcards) {
-					if (!inStr(decklist, id)) {
-						decklist += "\n0 " + id
-						added += 1
-					}
-				}
-			}
-			if (added === 0) {
-				log("No new cards found. Deck seems optimal.", true, true, true)
-				break
-			}
-			log(`Added ${added} cards`, true, true, true)
-			decks[decki] = decklist
-			continue
+			log(`✅${deckname} seems optimal after ${i - 1} upgrades in ${eta(sspent)}.` + (window.autoexpandcolor.checked ? "" : " Try adding 0-count cards to consider."), true, true, true)
+			break
 		}
 		// better
 		upgrades = parseInt(nhone.value)
-		let mleft = mspent / i * (upgrades - i)
-		let eta = `${mleft.toFixed(2)}m`
-		if (mleft > 60) {
-			let hleft = Math.floor(mleft / 60)
-			mleft = mleft % 60
-			eta = `${hleft}h ${mleft.toFixed(2)}m`
-		}
-		log(`⚔️${i}/${upgrades} upgrade attempts on ${new Date()} in ${mspent.toFixed(2)}m. ETA ${eta}`, true, true, true)
+		let sleft = sspent / i * (upgrades - i)
+		log(`⚔️${i}/${upgrades} upgrade attempts on ${new Date()} in ${sspent.toFixed(2)}m. ETA ${eta(sleft)}`, true, true, true)
 		p1deck.value = [...p1deck.options].filter(o => o.innerText === "Custom deck 3")[0].value
 	}
 	p1deck.value = [...p1deck.options].filter(o => o.innerText === deckname)[0].value
-	p2deck.value = [...p2deck.options].filter(o => o.innerText === "Custom deck 3")[0].value
-	if (better) {
+	if (better || window.stop) {
+		p2deck.value = [...p2deck.options].filter(o => o.innerText === "Custom deck 3")[0].value
 		log(`⚔️Honed ${deckname} as Custom deck 3 on ${new Date()}`, true, true)
 		compareDecks()
 	}
@@ -554,7 +571,7 @@ function decklist_get(name) {
 
 function showDeck(name) {
 	window.pause = (window.pause || 0) + 1
-	let html = `<div onclick="overlay.style.display = 'none'; window.pause = 0" style="width:100%; height:100%; background-color: #08080888">`
+	let html = `<div onclick="overlay.style.display = 'none'; window.pause = 0" style="width:100%; height:100%; background-color: var(--tbgcolor);">`
 	overlay.style.display = "block"
 	let [decklist, _] = decklist_get(name)
 	let oldcid = cid
@@ -777,6 +794,7 @@ class Card {
 			}
 			if (inStr(this.text, "When playing this card from your hand, you may discard 1 (G Generation) Unit card. If you do, play this card as if it has 2 Lv. and cost.") && this.owner.hand.some(c => c !== this && c.type === "UNIT" && c.hasTrait("G Generation"))) return 2
 		}
+		if (inStr(this.text, "While you have a (ZAFT) Link Unit in play, this card in your trash gets Lv. -3 and cost -3.") && this.owner.trash.includes(this) && this.owner.battle.some(c => c.hasTrait("ZAFT") && c.linked())) rv -= 3
 		// TODO: Level and cost stick on the battlefield
 		//if (inStr(this.text, "When playing this card from your hand, you may discard 1 (G Generation) Unit card. If you do, play this card as if it has 2 Lv. and cost.") && this.kws_eoz.includes("level 2")) return 2
 		return rv
@@ -808,9 +826,8 @@ class Card {
 			}
 			if (inStr(this.text, "When playing this card from your hand, you may discard 1 (G Generation) Unit card. If you do, play this card as if it has 2 Lv. and cost.") && this.owner.hand.some(c => c !== this && c.type === "UNIT" && c.hasTrait("G Generation"))) return 2
 		} else if (this.owner.trash.includes(this)) {
-			if (this.text === "This card in your trash gets cost -1.") {
-				rv -= 1
-			}
+			if (this.text === "This card in your trash gets cost -1.") rv -= 1
+			if (inStr(this.text, "While you have a (ZAFT) Link Unit in play, this card in your trash gets Lv. -3 and cost -3.") && this.owner.battle.some(c => c.hasTrait("ZAFT") && c.linked())) rv -= 3
 		}
 		return Math.max(0, rv)
 	}
@@ -822,6 +839,7 @@ class Card {
 		if (inStr(t, "Increase this Unit's AP by an amount equal to the number of (Cyclops Team) Pilot cards/Command cards with unique names in your trash.")) {
 			rv += new Set(this.owner.trash.filter(c => ["COMMAND", "PILOT"].includes(c.type) && c.traits.includes("Cyclops Team"))).size
 		}
+		if (inStr(t, "While an enemy Unit that is Lv.5 or higher is in play, this Unit gets AP+3.") && en.battle.some(c => c.LEVEL() >= 5)) rv += 3
 		if (this.owner.resource.length >= 7 && inStr(t, "While you are Lv.7 or higher, this Unit gets AP+2.")) rv += 2
 		if (this.damage > 0 && inStr(t, "While this Unit is damaged, it gets AP+2.")) {
 			rv += 2
@@ -848,16 +866,18 @@ class Card {
 		if (inStr(t, "While you have another (Jupitris) Unit in play, this Unit gets AP+1 and <Repair 1>.") && this.owner.battle.some(c => c !== this && c.hasTrait("Jupitris"))) rv += 1
 		if (t === "During your turn, while you have a (CB) Pilot in play, this Unit gets AP+2." && active_player === this.owner && this.owner.battle.some(c => c.pilot && c.pilot.hasTrait("CB"))) rv += 2
 		if ((inStr(this.name, "Gundam Lfrith") || inStr(this.name, "Gundnode")) && this.owner.battle.some(c => c !== this && c.pilot && inStr(c.pilot.text, "This Unit and all your Units with \"Gundam Lfrith\" or \"Gundnode\" in their card name get AP+1."))) rv += 1
-	
+
 		if (inStr(t, "While you have a Unit token in play, this Unit gets AP+1.") && this.owner.battle.some(c => c.isToken())) rv += 1
 
 		if (active_player !== this.owner && this.isToken()) {
 			// "Friendly" instead of "your" implies team base counts too.
 			rv += this.owner.battle.filter(c => inStr(c.text, "All friendly Unit tokens get AP+1 during your opponent's turn.")).length
 		}
-		if (inStr(t, "While there are 4 or more Command cards in your trash, this Unit gets AP+1 and HP+1.") && this.owner.trash.filter(c => c.type === "COMMAND").length >= 4) {
-			rv += 1
-		}
+		if (inStr(t, "While there are 4 or more Command cards in your trash, this Unit gets AP+1 and HP+1.") && this.owner.trash.filter(c => c.type === "COMMAND").length >= 4) rv += 1
+
+		if (inStr(t, "While there are 4 or more (Zeon) Unit cards in your trash, this Unit gets AP+1.") && this.owner.trash.filter(c => c.type === "UNIT" && c.hasTrait("Zeon")).length >= 4) rv += 1
+
+		if (inStr(t, "While you have 3 or more other (Ghingnham Fleet)/(Long-Range Weapon) Units in play, this Unit gets AP+2.") && this.owner.battle.some(c => c.hasTrait("Ghingnham Fleet") || c.hasTrait("Long-Range Weapon"))) rv += 2
 
 		// bonus from other units
 		for (const c of this.owner.battle) {
@@ -910,6 +930,11 @@ class Card {
 
 		if (inStr(t, "While you have a rested (Zeon) Unit in play, this Base can't receive battle damage from enemy Units that are Lv.4 or lower.") && this.level <= 4 && def.owner.battle.some(c => c.rested && c.hasTrait("Zeon"))) return false
 
+		if (def == def.owner.base) {
+			for (let c of def.owner.battle) {
+				if (c.rested && inStr(c.text, "[During Link]While this Unit is rested, friendly Bases can't receive damage from enemy Units whose Lv. are equal to or lower than this Unit.") && c.linked() && c.LEVEL() >= this.LEVEL()) return false
+			}
+		}
 		if (def.kw_eob.some(txt => txt.match(new RegExp(`noDmg enemy.unit.ap[${this.level}-9]min`)))) return false
 		if (def.kw_eob.some(txt => txt.match(new RegExp(`noDmg enemy.unit.hp[${this.level}-9]min`)))) return false
 		if (def.kw_eob.some(txt => txt.match(new RegExp(`noDmg enemy.unit.lv[${this.level}-9]min`)))) return false
@@ -991,38 +1016,43 @@ class Card {
 		if (this.pilot && this.pilot.type === "PILOT") {  // COMMANDs lack PILOT abilities.
 			t += "\n" + this.pilot.text
 		}
+		const u = this.unit || this
 		const myturn = (active_player === this.owner)
 		if (kw === "Blocker") {
 			let mo = null
 			if (t.indexOf("<Blocker>") === 0) return true
 			if (inStr(t, "If there are 2 or more enemy players, this Unit gains <Blocker>.")) return false
-			if (inStr(t, "While you have a (CB) Pilot in play, this Unit gains <Blocker>.")) {
-				if (this.owner.battle.some(c => c.pilot && c.pilot.hasTrait("CB"))) return true
-			}
-			if (mo = t.match(/^While you have another \(([^)]+)\) Unit in play, this Unit g[^.]+? <Blocker>.$/)) {
-				if (this.owner.battle.some(c => c !== this && c.hasTrait(mo[1]))) return true
+			if (mo = t.match(/^While (another friendly|you have another) \(([^)]+)\) Unit( is)? in play, this Unit g[^.]+? <Blocker>.$/)) {
+				if (this.owner.battle.some(c => c !== this && c.hasTrait(mo[2]))) return true
 			}
 			if (mo = t.match(/^While (\d) or more enemy Units are in play, this Unit gains <Blocker>.$/)) if (en.battle.length >= mo[1]) return true
 			if (inStr(t, "While a friendly Base is in play, this Unit gains <Blocker>.") && this.owner.base) return true
-			if (inStr(t, "While this Unit has 5 or more AP, it gains <Blocker>.") && this.AP() >= 5) return true
-			if (inStr(t, "While this Unit is (Neo Zeon), it gains <Blocker>.") && this.hasTrait("Neo Zeon")) return true
-			if (inStr(t, "While this Unit is white, it gains <Blocker>.") && this.color === "WHITE") return true
-			if (this.pilot && inStr(t, "[During Pair]While there are 4 or more Command cards in your trash, this Unit gains <Blocker>.") && this.owner.trash.filter(c => c.type === "COMMAND").length >= 4) return true
-
-			if (this.owner.battle.some(c => c.rested && inStr(c.text, "While this Unit is rested, all your (League Militaire) Unit tokens gain <Blocker>.")) && this.hasTrait("League Militaire") && this.isUnit() && this.isToken()) return true
+			if (inStr(t, "While this Unit has 5 or more AP, it gains <Blocker>.") && u.AP() >= 5) return true
+			if (inStr(t, "While this Unit is (Neo Zeon), it gains <Blocker>.") && u.hasTrait("Neo Zeon")) return true
+			if (inStr(t, "While this Unit is white, it gains <Blocker>.") && u.color === "WHITE") return true
+			if (this.pilot && inStr(t, "[During Pair]While there are 4 or more Command cards in your trash, this Unit gains <Blocker>.") && u.owner.trash.filter(c => c.type === "COMMAND").length >= 4) return true
+			if (this.owner.battle.some(c => c.rested && inStr(c.text, "While this Unit is rested, all your (League Militaire) Unit tokens gain <Blocker>.")) && u.hasTrait("League Militaire") && u.isUnit() && u.isToken()) return true
+			if (inStr(t, "While you have a (CB) Pilot in play, this Unit gains <Blocker>.")) {
+				if (u.owner.battle.some(c => c.pilot && c.pilot.hasTrait("CB"))) return true
+			}
 		}
 		if (kw === "Breach") return this.getBreach() > 0
 		if (kw === "First Strike") {
-			if (myturn && inStr(t, "[During Link]During your turn, while this Unit is battling an enemy Unit with a [Destroyed] effect, it gains <First Strike>.") && this.linked() && defender && defender.isUnit() && inStr(defender.text + (defender.pilot ? defender.pilot.text : ""), "[Destroyed]")) return true
-			if (this.owner.resource.length >= 7 && inStr(t, "[During Link]While you are Lv.7 or higher, this Unit gains <First Strike>.") && this.linked()) return true
-			if (myturn && this.isUnit() && defender && inStr(defender.text, "During your opponent's turn, the enemy Unit battling this Unit gains <First Strike>.")) return true
-			if (myturn && inStr(t, "During your turn, while this Unit is battling an enemy Unit that is Lv.2 or lower, it gains <First Strike>.") && defender && defender.level <= 2 && defender.isUnit()) return true
-			if (inStr(t, "While you have a red (Super Soldier) Pilot in play, this Unit gains <First Strike>.") && this.owner.battle.some(c => c.pilot && c.pilot.color === "RED" && c.pilot.hasTrait("Super Soldier"))) return true
+			if (myturn) {
+				if (inStr(t, "[During Link]During your turn, while this Unit is battling an enemy Unit with a [Destroyed] effect, it gains <First Strike>.") && this.linked() && defender && defender.isUnit() && inStr(defender.text + (defender.pilot ? defender.pilot.text : ""), "[Destroyed]")) return true
+				if (this.isUnit() && defender && inStr(defender.text, "During your opponent's turn, the enemy Unit battling this Unit gains <First Strike>.")) return true
+				if (inStr(t, "During your turn, while this Unit is battling an enemy Unit that is Lv.2 or lower, it gains <First Strike>.") && defender && defender.level <= 2 && defender.isUnit()) return true
+				if (inStr(t, "During your turn, while this Unit is battling a damaged enemy Unit, it gains <First Strike>.") && defender && defender.damage > 0 && defender.isUnit()) return true
+			}
+			if (u.owner.resource.length >= 7 && inStr(t, "[During Link]While you are Lv.7 or higher, this Unit gains <First Strike>.") && u.linked()) return true
+			if (inStr(t, "While you have a red (Super Soldier) Pilot in play, this Unit gains <First Strike>.") && u.owner.battle.some(c => c.pilot && c.pilot.color === "RED" && c.pilot.hasTrait("Super Soldier"))) return true
 		}
 		if (kw === "High-Maneuver") {
-			if (inStr(t, "[During Pair]This Unit gains <High-Maneuver>.") && this.pilot) return true
-			if (inStr(t, "[During Link]This Unit gains <High-Maneuver>.") && this.linked()) return true
-			if (inStr(t, "While this Unit is (Academy), it gains <High-Maneuver>.") && this.hasTrait("Academy")) return true
+			if (inStr(t, "[During Pair]This Unit gains <High-Maneuver>.") && u.pilot) return true
+			if (inStr(t, "[During Link]This Unit gains <High-Maneuver>.") && u.linked()) return true
+			if (inStr(t, "While this Unit is (Academy), it gains <High-Maneuver>.") && u.hasTrait("Academy")) return true
+			if (inStr(t, "[During Link]While this Unit has <Repair>, it gains <High-Maneuver>.") && u.hasKw("Repair")) return true
+			if (inStr(t, "While there are 5 or more (Zeon) Unit cards in your trash, this Unit gains <High-Maneuver>.") && u.owner.trash.filter(c => c.type === "UNIT" && c.hasTrait("Zeon")).length >= 5) return true
 		}
 		if (kw === "Repair") return this.getRepair() > 0
 		if (kw === "Support") {
@@ -1061,7 +1091,10 @@ class Card {
 		if (inStr(t, "[During Link]If this is an (AGE System) Unit, it gets AP+1 and <Breach 1>.") && this.hasTrait("AGE System") && this.linked()) rv += 1
 		if (inStr(t, "While another friendly (Zeon) Link Unit is in play, this Unit gains <Breach 5>.") && this.owner.battle.some(c => c !== this && c.hasTrait("Zeon") && c.linked())) rv += 5
 		if (inStr(t, "While this Unit has 5 or more AP, it gains <Breach 3>.") && this.HP() >= 5) rv += 3
-		if (inStr(t, "While this Unit is (Zeon), it gains <Breach 1>.") && this.hasTrait("Zeon")) rv += 1
+		let mo = null
+		if (mo = t.match(/While this Unit is \((.+?)\), it gains <Breach 1>\./)) {
+			if (this.hasTrait(mo[1])) rv += 1
+		}
 		if (inStr(t, "While you have a green (Super Soldier) Pilot in play, this Unit gains <Breach 3>.") && this.owner.battle.some(c => c.pilot && c.pilot.color === "GREEN" && c.pilot.hasTrait("Super Soldier"))) rv += 3
 
 		return rv
@@ -1081,6 +1114,7 @@ class Card {
 			rv += this.owner.battle.filter(c => c.isToken() && c.hasTrait("Calamity War")).length
 		}
 		if (inStr(t, "While a friendly white Base is in play, this Unit gains <Repair 1>.") && this.owner.base && this.owner.base.color === "WHITE") rv += 1
+		if (inStr(t, "While this Unit is (Alphacide), it gains <Repair 2>.") && this.hasTrait("Alphacide")) rv += 2
 		if (inStr(t, "While this Unit is blue, it gains <Repair 1>.") && this.color === "BLUE") rv += 1
 		if (inStr(t, "While this Unit has 1 HP, it gains <Repair 3>.") && this.HP() === 1) rv += 3
 		if (inStr(t, "While you have another (Jupitris) Unit in play, this Unit gets AP+1 and <Repair 1>.") && this.owner.battle.some(c => c !== this && c.hasTrait("Jupitris"))) rv += 1
@@ -1473,7 +1507,7 @@ async function loadCards() {
 }
 
 /** 937 cards on 2026-07-24 with GD05: Freedom Ascension
- * 1050+ cards on 2026-10-30 with GD06: Stardust Trails
+ * 1188 cards on 2026-10-30 with GD06: Stardust Trails
 */
 async function loadNewCards() {
 	if (confirm("Clear localStorage?")) {
@@ -1510,6 +1544,7 @@ async function loadNewCards() {
 	log(`Processing data of ${data.length} cards...`)
 	for (const card of data) {
 		const id = card.card_number
+		if (inStr(id, "_PR")) continue
 		CARDS[id] = new Card(
 			card.card_type,
 			card.card_name,
@@ -1517,7 +1552,7 @@ async function loadNewCards() {
 			card.card_hp || card.card_hp_boost,
 			card.card_level,
 			card.card_cost,
-			(card.card_text_unstyled || "").replaceAll("\\\\", "\\").replaceAll(/[\[<]br ?\/?[\]>]/g, "\n").replaceAll(/\[(Blocker|Breach|First Strike|High-Maneuver|Repair|Support|Suppression)\]/g, "<$1>").replaceAll(/\[(\w+) (\d)\]/g, "<$1 $2>").replaceAll(/(Deploy|Link|Turn)\] ([A-Z])/, "$1]$2").replace(/\n$/, "").replaceAll("：", ": ").replace("and activate it: ", "and activate it:"), // DeckPlanet bug workarounds.
+			(card.card_text_unstyled || "").replaceAll("\\\\", "\\").replaceAll(/[\[<]br ?\/?[\]>]/g, "\n").replaceAll(/\[(Blocker|Breach|First Strike|High-Maneuver|Repair|Support|Suppression)\]/g, "<$1>").replaceAll(/\[(\w+) (\d)\]/g, "<$1 $2>").replaceAll(/(Deploy|Link|Turn)\] ([A-Z])/g, "$1]$2").replace(/\n$/, "").replaceAll("：", ": ").replace("and activate it: ", "and activate it:"), // DeckPlanet bug workarounds.
 			card.card_zones ? card.card_zones.filter(z => z !== "-") : [],
 			card.card_traits,
 			[null, "", "-"].includes(card.card_link_requirement) ? "" : card.card_link_requirement.replaceAll(" / ", "/"),
@@ -5437,9 +5472,9 @@ function showStats() {
 	// For CLI: let m = Number((new Date() - games_start) / 60000); JSON.stringify(Object.entries(deck_stats).sort(sortStats)) + " / " + game + " / " + m.toFixed(2) + " = " + (m/game*60).toFixed(3) + "s/game; " + ((games-game) * m/game).toFixed(2) + "m left"
 	if (game % 25 && game < games - 1) return
 	delay = 1
-	const m = Number((new Date() - games_start) / 60000)
-	let msg = `Game ${game}/${games} over in ${m.toFixed(2)}m; ${Math.floor(m / game * 60000) + "ms/game"}`
-	if (game < games) msg += "; ETA " + ((games - game) * m / game).toFixed(2) + "m"
+	const s = Number((new Date() - games_start) / 1000)
+	let msg = `Game ${game}/${games} over in ${eta(s)}; ${Math.floor(s / game * 1000) + "ms/game"}`
+	if (game < games) msg += "; ETA " + eta((games - game) * s / game)
 
 	let win_perc = (player_wins[1]) / (player_wins[0] + 0.000001) * 100
 	msg += `<br>\n${p1.name}: ${player_wins[0]}; ${p2.name}: ${player_wins[1]} ${Math.floor(win_perc)}%<br>\nDecks ranked by W% W/D/L avg win turn:`
