@@ -3,7 +3,7 @@ onbeforeunload = () => false
 const BANLIST = ["GD01-020"]
 const BANNED_PAIRS = [["ST01-010", "ST05-010"], ["GD01-008", "GD05-015"]]
 const RESTRICTED = { "ST02-016": 2 }
-const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 12-13"
+const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 12-14"
 document.title = TITLE
 let zoomed = ""
 
@@ -494,7 +494,7 @@ async function honeDeck() {
 			log(`Adding up to ${colorcards.length} ${color} cards`, true, true, true)
 			for (let [id, card] of colorcards) {
 				if (!inStr(decklist, id)) {
-					decklist += "\n0 " + id
+					decklist += `\n0 ${id} ${card.name}`
 					added += 1
 				}
 			}
@@ -4725,7 +4725,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 			if (p.kw_eot.includes("Set resource active with effect")) return true
 			target = p.resource.filter(c => c.rested)[0]
 			if (target) {
-				activate(target, true)
+				await activate(target, true)
 				p.kw_eot.push("Set resource active with effect")
 			}
 			return true
