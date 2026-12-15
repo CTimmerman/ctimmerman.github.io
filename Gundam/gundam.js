@@ -3,7 +3,7 @@ onbeforeunload = () => false
 const BANLIST = ["GD01-020"]
 const BANNED_PAIRS = [["ST01-010", "ST05-010"], ["GD01-008", "GD05-015"]]
 const RESTRICTED = { "ST02-016": 2 }
-const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 12-14"
+const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 12-15"
 document.title = TITLE
 let zoomed = ""
 
@@ -1743,9 +1743,9 @@ async function attackStep(att, def = null) {
 }
 
 /** Give AP+n until end of battle. */
-function eobAP(unit, amount = 1) {
+function eobAP(ctx, unit, amount = 1) {
 	amount = parseInt(amount)
-	if (amount < 0 && unit.linked() && inStr(unit.pilot.text, "[During Link]This Unit's AP can't be reduced by enemy effects.") && running_card && running_card.owner !== unit.owner) return
+	if (amount < 0 && unit.linked() && inStr(unit.pilot.text, "[During Link]This Unit's AP can't be reduced by enemy effects.") && ctx.running_card && ctx.running_card.owner !== unit.owner) return
 	log(`🎯AP${amount < 0 ? amount : "+" + amount} EOB ${unit}`)
 	unit.ap_eob += amount
 }
@@ -1758,9 +1758,9 @@ function eobKw(unit, kw) {
 	log(`🎯+${kw} EOB ${unit}`)
 	unit.kw_eob.push(kw)
 }
-function eotAP(unit, amount = 1) {
+function eotAP(ctx, unit, amount = 1) {
 	amount = parseInt(amount)
-	if (amount < 0 && unit.linked() && inStr(unit.pilot.text, "[During Link]This Unit's AP can't be reduced by enemy effects.") && running_card && running_card.owner !== unit.owner) return
+	if (amount < 0 && unit.linked() && inStr(unit.pilot.text, "[During Link]This Unit's AP can't be reduced by enemy effects.") && ctx.running_card && ctx.running_card.owner !== unit.owner) return
 	log(`🎯AP${amount < 0 ? amount : "+" + amount} EOT ${unit}`)
 	unit.ap_eot += amount
 }
@@ -2216,7 +2216,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 			targets = fu.filter(c => !c.rested && !c.sick && c.linked())
 			if (targets.length < 1) return false
 			rest(card)
-			targets.forEach(c => eotAP(c, 1))
+			targets.forEach(c => eotAP(ctx, c, 1))
 			await sleep(400)
 			await render()
 			return true
@@ -2225,7 +2225,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 			target = fu.filter(c => !c.rested && !c.sick)[0]
 			if (!target) return false
 			rest(card)
-			eotAP(target, 1)
+			eotAP(ctx, target, 1)
 			return true
 		}
 		if (t === "Choose 1 friendly Unit. It recovers 1 HP.") {
@@ -2254,7 +2254,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 			target = fu.filter(c => c.damage > 0 && !c.rested && !c.sick)[0]
 			if (!target) return false
 			rest(card)
-			eotAP(target, 2)
+			eotAP(ctx, target, 2)
 			return true
 		}
 		if (mo = t.match(/^If a friendly \(([^)]+?)\) Link Unit is in play, choose 1 friendly Unit. It gets AP\+2 during this turn.$/)) {
@@ -2262,7 +2262,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 			target = fu.filter(c => !c.rested && !c.sick)[0]
 			if (!target) return false
 			rest(card)
-			eotAP(target, 2)
+			eotAP(ctx, target, 2)
 			return true
 		}
 		if (mo = t.match(/^If a friendly \(([^)]+?)\) Unit is in play, choose 1 enemy Unit. It gets AP-1 during this turn./)) {
@@ -2270,7 +2270,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 			target = eu.filter(c => myturn ? c.rested : (!c.rested && !c.sick))[0]
 			if (!target) return false
 			rest(card)
-			eotAP(target, -1)
+			eotAP(ctx, target, -1)
 			return true
 		}
 		if (t === "If one of your Units has been destroyed by one of your (Neo Zeon) card's effects during this turn, deploy 1 (Neo Zeon) Unit card that is Lv.3 or lower from your hand.") {
@@ -2292,7 +2292,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		if (t === "If you have 3 or more (Ghingnham Fleet)/(Long-Range Weapon) Units in play, all your (Ghingnham Fleet) Units get AP+1 during this turn.") {
 			targets = fu.filter(c => c.hasTrait("Ghingnham Fleet") || c.hasTrait("Long-Range Weapon"))
 			if (targets.length < 3) return false
-			fu.filter(c => c.hasTrait("Ghingnham Fleet") && eotAP(c))
+			fu.filter(c => c.hasTrait("Ghingnham Fleet") && eotAP(ctx, c))
 			return true
 		}
 
@@ -2373,7 +2373,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		target = fua[0]
 		if (!target) return false
 		await dealDamage(card, u)
-		eotAP(u, 2)
+		eotAP(ctx, u, 2)
 		return true
 	}
 	if (t === "You may pay ②. If you do, choose 1 enemy Unit that is Lv.2 or lower. Destroy it.") {
@@ -2783,7 +2783,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		if (t === "1 rested friendly Base. Set it as active. If you do, all enemy Units get AP-1 during this turn.") {
 			if (!p.base || !p.base.rested) return false
 			await activate(p.base)
-			eu.forEach(c => eotAP(c, -1))
+			eu.forEach(c => eotAP(ctx, c, -1))
 			return true
 		}
 		// Pilot
@@ -2850,7 +2850,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 			targets = myturn ? eu.filter(c => c.rested || c.hasKw("Blocker")) : eu.filter(c => !c.rested && !c.sick)
 			targets.slice(0, n)
 			if (targets.length < 1) return false
-			targets.forEach(c => eotAP(c, -2))
+			targets.forEach(c => eotAP(ctx, c, -2))
 			return true
 		}
 		// instead
@@ -3080,7 +3080,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 			let mine = fu.filter(c => !c.rested && !c.sick)[0]
 			if (!mine) return false
 			exile([target])
-			eotAP(mine, 2)
+			eotAP(ctx, mine, 2)
 			return true
 		}
 		if (t === "Exile them from the game. If you do, choose 1 enemy Unit that is Lv.4 or lower. Destroy it.") {
@@ -3188,7 +3188,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		}
 		if (mo = t.match(/^It recovers (\d+) HP and gets AP\+(\d+) during this turn.$/)) {
 			await target.recover(mo[1])
-			eotAP(target, mo[2])
+			eotAP(ctx, target, mo[2])
 			return true
 		}
 		if (mo = t.match(/^\1 of your \((.+?)\) Units\/Bases. It recovers (\d) HP.$/)) {
@@ -3211,7 +3211,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 			if (n < 1) return false
 			target = mySort(targets, c => c.rested * 10 + -c.AP())[0]
 			if (!target) return false
-			eotAP(target, mo[1])
+			eotAP(ctx, target, mo[1])
 			return true
 		}
 		if (t === "Return it to its owner's hand. If you have a Link Unit in play, choose 1 enemy Unit with 4 or less HP instead.") {
@@ -3285,7 +3285,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 				if (defender && defender.owner !== p) target = defender
 				if (!target) return false
 				rest(p.base, { rester: card })
-				eobAP(target, 2)
+				eobAP(ctx, target, 2)
 				return true
 			}
 			if (t === "Base and 1 enemy Unit with 3 or less HP. Rest them.") {
@@ -3379,7 +3379,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 			if (t === "") return true
 			if (t === "Then, if there are 7 or more cards in your trash, it gets AP-2 during this turn.") {
 				if (p.trash.length < 7) return true
-				eotAP(target, -2)
+				eotAP(ctx, target, -2)
 				return true
 			}
 		}
@@ -3467,13 +3467,13 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 			let n = fu.filter(c => c.hasTrait("Dianna Counter") || c.hasTrait("Militia")).length
 			if (n < 1) return false
 			target = mySort(targets, c => -c.AP() - 10 * (myturn ? c.rested : !c.rested))[0]
-			eotAP(target, -n)
+			eotAP(ctx, target, -n)
 			return true
 		}
 		if (mo = t.match(/^It gets AP-(\d+) during this turn\. ?/)) {
 			target = mySort(targets, c => -c.AP() - 10 * (myturn ? c.rested : !c.rested))[0]
 			if (!target) return false
-			eotAP(target, -parseInt(mo[1]))
+			eotAP(ctx, target, -parseInt(mo[1]))
 			t = t.slice(mo[0].length)
 			if (t === "") return true
 			if (t === "If you use an EX Resource to play this card, rest the enemy Unit.") {
@@ -3484,7 +3484,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		if (mo = t.match(/^ ?It gets AP\+(\d) during this turn. ?/)) {
 			target = mySort(targets, c => myturn ? c.rested + c.sick : !c.rested)[0]
 			if (!target) return false
-			eotAP(target, mo[1])
+			eotAP(ctx, target, mo[1])
 			t = t.slice(mo[0].length)
 			if (t === "") return true
 		}
@@ -3538,7 +3538,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		let their = target === attacker ? defender : attacker
 		if (!their || their.HP() <= u.AP()) return false
 		if (p.deck.length < 2) return false
-		eobAP(defender, mo[1])
+		eobAP(ctx, defender, mo[1])
 		if (p.hand.length <= 3) await p.draw()
 		return true
 	}
@@ -3548,12 +3548,12 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		let ap_mod = target.hasKw("High-Maneuver") ? -6 : -2
 		if (target === attacker && fu.includes(defender) && defender.HP() <= target.AP() - ap_mod) return false
 		if (target === defender && attacker.HP() <= target.AP() - ap_mod) return false
-		eobAP(target, ap_mod)
+		eobAP(ctx, target, ap_mod)
 		return true
 	}
 	if (mo = t.match(/^It gets AP-(\d+) during this battle./)) {
 		if (!defender || !defender.isUnit()) return false
-		eobAP(defender, -parseInt(mo[1]))
+		eobAP(ctx, defender, -parseInt(mo[1]))
 		t = t.slice(mo[0].length)
 		if (t === "") return true
 	}
@@ -3620,7 +3620,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 	}
 	// Deploy
 	if (t === "During this turn, reduce its AP by an amount equal to the number of Unit cards with \"Gundam Virtue\" in their card names in your trash.") {
-		eotAP(target, -p.trash.filter(c => inStr(c.name, "Gundam Virtue")).length)
+		eotAP(ctx, target, -p.trash.filter(c => inStr(c.name, "Gundam Virtue")).length)
 		return true
 	}
 	if (mo = t.match(/^Choose 1 Command card that is Lv.(\d+) or lower from your trash. Add it to your hand.$/)) {
@@ -3679,7 +3679,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		target = targets.filter(c => c.damage > 0 && !c.rested && !c.sick)[0]
 		if (!target) return false
 		await target.recover(2)
-		eotAP(target, 2)
+		eotAP(ctx, target, 2)
 		return true
 	}
 	if (t === "Enemy Units can't choose it as their attack target this turn.") {
@@ -3769,7 +3769,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		if (!target) return false
 		rest(u)
 		await dealDamage(card, target)
-		eotAP(target)
+		eotAP(ctx, target)
 		return true
 	}
 	if (t === "Rest 3 of your (CB) Units: Choose 1 enemy Unit. Deal 4 damage to it.") {
@@ -3870,7 +3870,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		if (myturn) return false
 		if (defender) target = defender
 		if (!target || !await p.pay(1, card, true, t)) return false
-		eotAP(target, 1)
+		eotAP(ctx, target, 1)
 		return true
 	}
 	// Activate Main
@@ -3880,7 +3880,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		target = mySort(fu.filter(c => c !== u && !c.rested && !c.sick), c => c.AP())[0]
 		if (!target) return false
 		rest(u)  // pay != effect
-		eotAP(target, support)
+		eotAP(ctx, target, support)
 		if (target.hasTrait("ZAFT")) await publish("When you use this Unit's <Support> to increase a (ZAFT) Unit's AP, ", [u])
 		return true
 	}
@@ -3894,7 +3894,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 	}
 	if (t === "①: Choose 1 other Unit that is being attacked. It gets AP+1 during this battle.") {
 		if (!defender || defender === u || !defender.isUnit() || defender.owner !== p || !await p.pay(1, card, true, t)) return false
-		eobAP(defender)
+		eobAP(ctx, defender)
 		return true
 	}
 	if (t === "①: Choose 1 Unit card with <Repair>/<Breach>/<First Strike>/<Support>/<High-Maneuver>/<Suppression>/<Blocker> from your trash. During this turn, this Unit gets AP+1 and all <Repair>/<Breach>/<First Strike>/<Support>/<High-Maneuver>/<Suppression>/<Blocker> on that Unit card.") {
@@ -3902,7 +3902,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		if (!ai) target = await chooseCard(targets)
 		else target = targets[0]
 		if (!target || u.rested || !await p.pay(1, card, true, t)) return false
-		eotAP(u, 1)
+		eotAP(ctx, u, 1)
 		for (let kw of ["Repair", "Breach", "First Strike", "Support", "High-Maneuver", "Suppression", "Blocker"]) {
 			if (target.hasKw(kw)) eotKw(u, kw)
 		}
@@ -3926,8 +3926,8 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		if (myturn && u.rested) return false
 		if (!myturn && u !== defender) return false
 		if (!await p.pay(1, card, true, t)) return false
-		if (mo[2] === "turn") eotAP(u, mo[1])
-		else eobAP(u, mo[1])
+		if (mo[2] === "turn") eotAP(ctx, u, mo[1])
+		else eobAP(ctx, u, mo[1])
 		return true
 	}
 	if (t === "①, exile 1 Pilot card from your trash: Deal 1 damage to all enemy Units.") {
@@ -3981,7 +3981,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		target = eu.filter(c => c.rested && c.AP() > 0)[0]
 		if (!target) return false
 		exile([mine])
-		eotAP(target, -1)
+		eotAP(ctx, target, -1)
 		return true
 	}
 	if (t === "Exile 2 Command cards in your trash from the game: During this battle, when this Unit receives enemy damage, reduce it by 2.") {
@@ -4063,7 +4063,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		const mine = fu.filter(c => c.pilot && (myturn ? !c.rested : c.rested))
 		const their = eu.filter(c => c.pilot && (myturn ? c.rested : !c.rested))
 		if (mine.length <= their.length) return false
-		fu.concat(eu).filter(c => c.pilot).forEach(c => eotAP(c, 2))
+		fu.concat(eu).filter(c => c.pilot).forEach(c => eotAP(ctx, c, 2))
 		return true
 	}
 	// Main
@@ -4113,7 +4113,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 	}
 
 	if (mo = t.match(/^[Tt]his Unit gets AP\+(\d+) during this battle.$/)) {
-		eobAP(u, mo[1])
+		eobAP(ctx, u, mo[1])
 		return true
 	}
 	if (mo = t.match(/^this Unit recovers (\d+) HP.$/)) {
@@ -4132,7 +4132,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		if (defender && defender.owner === en && attacker && defender.canDamage(attacker)) target = defender
 		if (!target) return false
 		if (!await p.pay(2, card, true, t)) return false
-		eobAP(target, -1)
+		eobAP(ctx, target, -1)
 		return true
 	}
 	// blocked
@@ -4284,7 +4284,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		targets = mySort(eu, c => -c.rested * 10 - c.AP())
 		target = targets[0]
 		if (!target) return false
-		eotAP(target, -2)
+		eotAP(ctx, target, -2)
 		return true
 	}
 	if (mo = t.match(/^(and )?[Aa]dd it to your hand. If you do, discard 1./)) {
@@ -4336,20 +4336,20 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		return true
 	}
 	if (mo = t.match(/[Tt]his Unit gets AP\+(\d+) during this turn./)) {
-		eotAP(u, mo[1])
+		eotAP(ctx, u, mo[1])
 		return true
 	}
 	// Pilot Attack
 	if (t === "This Unit gets AP+1 during this turn. If there are 7 or more (CB) cards in your trash, all your (CB) Units get AP+1 instead.") {
 		if (p.trash.filter(c => c.hasTrait("CB")).length >= 7) {
-			fu.filter(c => c.hasTrait("CB")).forEach(c => eotAP(c, 1))
+			fu.filter(c => c.hasTrait("CB")).forEach(c => eotAP(ctx, c, 1))
 		} else {
-			eotAP(u, 1)
+			eotAP(ctx, u, 1)
 		}
 		return true
 	}
 	if (t === "During this turn, this Unit gets AP+1 and, if it is a Link Unit, it gains <High-Maneuver>.") {
-		eotAP(u, 1)
+		eotAP(ctx, u, 1)
 		if (linksWith(u, u.pilot)) eotKw(u, "High-Maneuver")
 		return true
 	}
@@ -4391,7 +4391,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		const enemy_hp = strongest_enemy && strongest_enemy.AP() || 0
 		const enemy_base_hp = (en.base && en.base.HP()) || 0
 		if (Math.max(enemy_hp, enemy_base_hp) <= target.AP()) return false
-		eotAP(target, 2)
+		eotAP(ctx, target, 2)
 		return true
 	}
 	if (clause === " Unit links, " && inStr(card.text, "When a friendly (Clan) Unit links, it gains <Breach 3> during this turn.")) {
@@ -4420,7 +4420,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		target = fu.filter(c => c.hasTrait("Neo Zeon") && c.LEVEL() >= 3)[0]
 		if (!target) return false
 		rest(u, { rester: card })
-		eotAP(target)
+		eotAP(ctx, target)
 		if (target.linked()) await activate(u)
 		return true
 	}
@@ -4437,7 +4437,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		targets = fu.filter(c => c.hasTrait("CB") && !c.rested && !c.sick).slice(0, 3)
 		// TODO: Might be worth to risk hitting a Burst-deployed BASE.
 		if (targets.length < 1 || (eu.filter(c => c.rested).length < 1 && !eu.base)) return false
-		targets.forEach(c => eotAP(c, 2))
+		targets.forEach(c => eotAP(ctx, c, 2))
 		return true
 	}
 	if (t === "and 1 (UN) card from your trash. Exile them from the game. If you do, set this Unit as active. It can't attack during this turn.") {
@@ -4479,7 +4479,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		target = mySort(targets.filter(c => c !== u && !c.rested && !c.sick && c.HP() > 1), c => c.AP())[0]
 		if (!target) return false
 		await dealDamage(card, target)
-		eotAP(target, mo[1])
+		eotAP(ctx, target, mo[1])
 		return true
 	}
 	// deploy
@@ -4544,14 +4544,14 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		target = [attacker, defender].filter(c => c && c.owner === p && c.LEVEL() >= 4)
 		if (!target) return false
 		if (!await p.pay(1, u, true, t)) return false
-		eobAP(target)
+		eobAP(ctx, target)
 		return true
 	}
 	if (t === "1 of your other Units. Deal 1 damage to it. It gets AP+1 during this turn.") {
 		target = mySort(fu.filter(c => c !== u && (myturn ? !c.rested && !c.sick : c === defender || c.rested || c.hasKw("Blocker")) && c.HP() > 1), c => c.AP())[0]
 		if (!target) return false
 		await dealDamage(card, target)
-		eotAP(target, 1)
+		eotAP(ctx, target, 1)
 		return true
 	}
 	if (t === "It can't receive battle damage from enemy Units with 2 or less AP during this battle. If you are Lv.7 or higher, it can't receive battle damage from enemy Units with 5 or less AP instead.") {
@@ -4573,7 +4573,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		if (myturn) targets = mySort(targets.filter(c => !c.sick && !c.rested), c => c.AP())
 		else targets = targets.filter(c => c.rested)
 		if (targets.length < 1) return false
-		for (const target of targets) eotAP(target, mo[1])
+		for (const target of targets) eotAP(ctx, target, mo[1])
 		return true
 	}
 	// When Paired
@@ -4739,7 +4739,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 
 	// [Main]/[Action]
 	if (t === "All enemy Units get AP-1 during this turn.") {
-		eu.forEach(item => eotAP(item, -1))
+		eu.forEach(item => eotAP(ctx, item, -1))
 		return true
 	}
 	let dmg_to_target = 0
@@ -4770,7 +4770,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 	}
 	// Attack trigger
 	if (t === "Reduce its AP during this battle by an amount equal to the number of rested enemy Units.") {
-		eobAP(target, -eu.filter(c => c.rested).length)
+		eobAP(ctx, target, -eu.filter(c => c.rested).length)
 		return true
 	}
 	if (t === "reveal 1 (Earth Federation) Unit card from your hand. Return it to the bottom of your deck. If you do, draw 2.") {
@@ -4939,7 +4939,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 	}
 	if (t === "All your Units get AP+2 during this turn.") {
 		if (fu.length < 1 || (eu.filter(c => c.rested).length < 1 && !en.base)) return false
-		fu.forEach(c => eotAP(c, 2))
+		fu.forEach(c => eotAP(ctx, c, 2))
 		return true
 	}
 	// deploy
@@ -5077,7 +5077,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 	}
 	if (t === "Place the top card of your deck into your trash. If you place a (Zeon)/(Alphacide) card with this effect, all enemy Units get AP-1 during this battle.") {
 		const top = p.mill()
-		if (top.some(c => c.hasTrait("Zeon") || c.hasTrait("Alphacide"))) eu.forEach(c => eotAP(c, -1))
+		if (top.some(c => c.hasTrait("Zeon") || c.hasTrait("Alphacide"))) eu.forEach(c => eotAP(ctx, c, -1))
 		return true
 	}
 	if (t === "You may discard 1 green (Earth Federation) Unit card. If you do, place 1 EX Resource. Then, if you are Lv.7 or higher, draw 1.") {
@@ -5325,7 +5325,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		}
 		if (t === "① or more cost for one of your Units' effects, you may increase this Unit's AP during this turn by an amount equal to the cost paid.") {
 			if (!ctx.active_text || ctx.active_cost < 1 || !ctx.active_unit.isUnit() || ctx.active_unit.owner !== p) return false
-			eotAP(u, ctx.active_cost)
+			eotAP(ctx, u, ctx.active_cost)
 			return true
 		}
 		if (t === "① or more for one of your Unit's effects, if this is a (Militia) Unit, it may recover 2 HP.") {
@@ -5859,7 +5859,7 @@ function findCards(query) {
 	return results
 }
 
-playGames()
+void playGames()
 
 window.clamp = clamp
 window.compareDecks = compareDecks

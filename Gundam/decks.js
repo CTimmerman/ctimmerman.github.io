@@ -623,39 +623,52 @@ https://exburst.dev/gundam/deck/152946
 4 GD01-027 GL7C5 Big Zam
 1 GD06-019 GL8C7 Turn X`,
 	`# Cees's AI (GR)
-4 ST03-016 GL3C2 Falmel
-2 GD05-110 RL4C1 Darkness Finger
-4 GD05-085 GL5C1 Amuro Ray
-4 GD02-047 RL1C1 Gaza C
-4 GD01-035 GL2C1 Zaku Ⅱ
-4 ST03-006 GL3C2 Char's Zaku Ⅱ
-4 EB01-032 GL3C2 Gundam Ez8 High Mobility Custom
-4 ST08-005 RL3C2 Messer Type-F02 Minelayer
-1 GD01-030 GL3C2 Rick Dom
-1 GD03-047 RL4C2 DINN (Commander Type)
-3 GD01-034 GL4C2 Gundam Heavyarms
-4 GD01-051 RL4C2 Kshatriya
-2 ST06-006 GL4C2 Red Gundam
-3 GD04-027 GL5C3 Bigro
-2 GD03-035 RL6C4 GFreD
-4 ST02-001 GL6C4 Wing Gundam`,
+3 ST13-016 GL2C1 Sodon
+3 ST03-016 GL3C2 Falmel
+2 GD04-109 RL5C3 Overwhelming Pressure
+4 GD06-113 RL5C4 Unsanctioned Ordnance
+1 EB01-067 GL4C1 Asuna Elmarit
+2 GD05-085 GL5C1 Amuro Ray
+3 GD06-088 RL5C1 Judau Ashta
+1 GD06-045 RL3C2 Core Base
+3 GD06-030 GL3C2 Mahiroo
+1 ST08-005 RL3C2 Messer Type-F02 Minelayer
+3 GD03-047 RL4C2 DINN (Commander Type)
+1 GD03-048 RL4C2 GFreD
+4 ST13-002 GL4C3 Elmeth
+1 ST06-001 RL5C3 GQuuuuuuX (Omega Psycommu)
+4 GD04-032 GL5C3 Xavier's Gyan Hakuji-Packs (GQ)
+1 ST02-001 GL6C4 Wing Gundam
+2 ST13-006 RL6C5 Gundam Aerial
+4 GD04-017 GL6C5 Zeong
+1 GD03-041 RL7C6 Patulia
+4 GD03-034 RL8C7 GQuuuuuuX (Omega Psycommu)
+2 GD06-019 GL8C7 Turn X`,
 	`# Cees's AI (GW)
-4 ST03-016 GL3C2 Falmel
-4 EB01-082 WL3C1 Warship Cruise
+2 ST03-016 GL3C2 Falmel
 4 ST04-012 WL4C2 Striker Pack
-3 GD01-117 WL5C2 The Witch and the Bride
+1 GD06-105 GL5C3 Grace Under Pressure
+1 EB01-068 GL4C1 Chall Acustica
 4 GD05-085 GL5C1 Amuro Ray
-3 GD02-080 WL2C1 Nemo
-2 ST03-008 GL2C1 Zaku Ⅱ
-3 GD04-028 GL3C1 Zakrello
-3 GD01-075 WL3C2 Darilbalde
-1 GD01-030 GL3C2 Rick Dom
-3 GD01-033 GL4C2 Gundam Deathscythe
-4 EB01-057 WL4C2 Gundam Geminass 02
-3 ST06-006 GL4C2 Red Gundam
-2 GD01-068 WL5C3 Perfect Strike Gundam
-3 ST02-001 GL6C4 Wing Gundam
-4 EB01-041 WL7C6 Strike Freedom Gundam (EX)`,
+2 GD05-088 GL5C1 Prospera Mercury
+3 GD04-085 GL5C1 Suletta Mercury
+3 ST13-011 GL6C1 Haman Karn
+1 GD01-075 WL3C2 Darilbalde
+4 GD06-030 GL3C2 Mahiroo
+3 GD06-064 WL3C3 Altron Gundam (EW)
+1 ST03-009 GL3C3 Gouf
+2 GD02-073 WL4C3 Carta's Graze Ritter (Ground Type)
+1 GD03-026 GL5C3 Gundam Dynames
+2 GD02-072 WL5C3 Hyaku-Shiki
+1 GD01-068 WL5C3 Perfect Strike Gundam
+1 GD04-032 GL5C3 Xavier's Gyan Hakuji-Packs (GQ)
+1 GD06-067 WL5C4 Gundam Sandrock Custom (EW)
+1 GD06-065 WL6C4 SUMO Gold Type
+2 GD02-027 GL7C4 Gundam AGE-1 Titus
+3 GD01-066 WL7C5 Justice Gundam
+4 EB01-041 WL7C6 Strike Freedom Gundam (EX)
+2 GD03-076 WL8C6 Freedom Gundam (METEOR)
+1 GD06-019 GL8C7 Turn X`,
 	`# Cees's AI (P)
 1 ST09-009 PL4C3 Giant Killing
 2 GD02-111 PL5C4 Decisive Last Resort
