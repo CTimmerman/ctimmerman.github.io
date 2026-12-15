@@ -24,61 +24,63 @@ function getFunctionName(callee) {
 }
 
 function isAwaited(node) {
-    let current = node;
+	let current = node;
 
-    while (current.parent) {
-        const parent = current.parent;
+	while (current.parent) {
+		const parent = current.parent;
 
-        if (parent.type === 'AwaitExpression' &&
-            parent.argument === current)
-            return true;
+		if (parent.type === 'AwaitExpression' &&
+			parent.argument === current)
+			return true;
 
-        if (parent.type === 'UnaryExpression' &&
-            parent.operator === 'void' &&
-            parent.argument === current)
-            return true;
+		if (parent.type === 'UnaryExpression' &&
+			parent.operator === 'void' &&
+			parent.argument === current)
+			return true;
 
-        if (parent.type === 'ChainExpression' &&
-            parent.expression === current ||
-            parent.type === 'MemberExpression' &&
-            parent.object === current ||
-            parent.type === 'CallExpression' &&
-            parent.callee === current ||
-            parent.type === 'ArrayExpression' &&
-            parent.elements.includes(current) ||
-            parent.type === 'SpreadElement' &&
-            parent.argument === current) {
-            current = parent;
-            continue;
-        }
+		if (parent.type === 'ChainExpression' &&
+			parent.expression === current ||
+			parent.type === 'MemberExpression' &&
+			parent.object === current ||
+			parent.type === 'CallExpression' &&
+			parent.callee === current ||
+			parent.type === 'ArrayExpression' &&
+			parent.elements.includes(current) ||
+			parent.type === 'SpreadElement' &&
+			parent.argument === current) {
+			current = parent;
+			continue;
+		}
 
-        if (parent.type === 'CallExpression' &&
-            parent.arguments.includes(current) &&
-            parent.callee.type === 'MemberExpression' &&
-            parent.callee.object.type === 'Identifier' &&
-            parent.callee.object.name === 'Promise' &&
-            ['all', 'allSettled', 'race', 'any'].includes(
-                parent.callee.property.name
-            )) {
-            current = parent;
-            continue;
-        }
+		if (parent.type === 'CallExpression' &&
+			parent.arguments.includes(current) &&
+			parent.callee.type === 'MemberExpression' &&
+			parent.callee.object.type === 'Identifier' &&
+			parent.callee.object.name === 'Promise' &&
+			['all', 'allSettled', 'race', 'any'].includes(
+				parent.callee.computed
+					? parent.callee.property.value
+					: parent.callee.property.name
+			)) {
+			current = parent;
+			continue;
+		}
 
-        return false;
-    }
+		return false;
+	}
 
-    return false;
+	return false;
 }
 
 export default {
 	meta: {
 		type: 'problem',
 		docs: {
-			description: 'Require explicit await for known async functions'
+			description: 'Require explicit await or void for known async function calls'
 		},
 		schema: [],
 		messages: {
-			missingAwait: "Async function '{{name}}' must be explicitly awaited."
+			missingAwait: "Async function '{{name}}' call lacks await/void."
 		}
 	},
 
