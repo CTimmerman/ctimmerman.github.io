@@ -80,7 +80,7 @@ export default {
 		},
 		schema: [],
 		messages: {
-			missingAwait: "Async function '{{name}}' call lacks await/void."
+			missingAwait: "Async function \"{{name}}\" call lacks await/void."
 		}
 	},
 

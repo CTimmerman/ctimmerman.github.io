@@ -3,7 +3,7 @@ onbeforeunload = () => false
 const BANLIST = ["GD01-020"]
 const BANNED_PAIRS = [["ST01-010", "ST05-010"], ["GD01-008", "GD05-015"]]
 const RESTRICTED = { "ST02-016": 2 }
-const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 12-15"
+const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 12-17"
 document.title = TITLE
 let zoomed = ""
 
@@ -2636,6 +2636,14 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 				return true
 			}
 		}
+		if (t === "you have paid a total of ③ or more for your Units' effects this turn, choose 1 enemy Unit. It gets AP-5 during this battle.") {
+			// [Attack] runs after declaring attack target and before <Blocker>.
+			target = eu.filter(c => !c.rested && c.hasKw("Blocker"))[0]
+			if (!target) target = eu.includes(defender) && defender
+			if (!target) return false
+			eobAP(ctx, target, -5)
+			return true
+		}
 
 		if (mo = t.match(/^your opponent has (\d+) or more cards in their hand, /)) {
 			if (en.hand.length < mo[1]) return false
@@ -3297,7 +3305,8 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 			}
 		}
 		if (mo = t.match(/^Rest it. ?/)) {
-			if (t === "Rest it. If a friendly (Jupitris) Link Unit is in play, choose 1 to 2 enemy Units with 3 or less HP instead.") {
+			t = t.slice(mo[0].length)
+			if (t === "If a friendly (Jupitris) Link Unit is in play, choose 1 to 2 enemy Units with 3 or less HP instead.") {
 				targets = eu.filter(c => !c.rested && c.HP() <= 3).slice(0, fu.some(c => c.hasTrait("Jupitris")) ? 2 : 1)
 				if (targets.length < 1) return false
 				if (ai) {
@@ -3307,7 +3316,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 				for (const c of targets) rest(c, { rester: card })
 				return true
 			}
-			if (t === "Rest it. If you do, all enemy players each choose 1 of their active Units. Rest them.") {
+			if (t === "If you do, all enemy players each choose 1 of their active Units. Rest them.") {
 				target = mySort(targets, c => c.AP())[0]
 				let their = mySort(eu.filter(c => !c.rested), c => c.AP())[0]
 				if (!their) return false
@@ -3315,7 +3324,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 				rest(their, { rester: card })
 				return true
 			}
-			if (t === "Rest it. If you do, choose 1 enemy Unit that is Lv.2 or lower. Return it to its owner's hand.") {
+			if (t === "If you do, choose 1 enemy Unit that is Lv.2 or lower. Return it to its owner's hand.") {
 				let targets2 = eu.filter(c => c.LEVEL() <= 2)
 				let target2 = targets[0]
 				if (!ai) target2 = await chooseCard(targets2)
@@ -3326,7 +3335,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 				bounce(target)
 				return true
 			}
-			if (t === "Rest it. If you do, choose 1 enemy Unit whose Lv. is equal to or lower than the Unit rested with this ability. Deal 3 damage to it.") {
+			if (t === "If you do, choose 1 enemy Unit whose Lv. is equal to or lower than the Unit rested with this ability. Deal 3 damage to it.") {
 				const afu = fu.filter(c => !c.rested)[0]
 				if (!afu) return false
 				target = chooseDmgTarget(u, eu.filter(c => c.level <= afu.level), 3)
@@ -3335,7 +3344,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 				await dealDamage(card, target, 3)
 				return true
 			}
-			if (t === "Rest it. If you do, choose 1 enemy Unit with 2 or less AP. Deal 2 damage to it.") {
+			if (t === "If you do, choose 1 enemy Unit with 2 or less AP. Deal 2 damage to it.") {
 				const mine = mySort(targets, c => c.LEVEL())[0]
 				target = chooseDmgTarget(card, eu.filter(c => c.AP() <= 2), 2)
 				if (!target) return false
@@ -3343,7 +3352,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 				await dealDamage(card, target, 2)
 				return true
 			}
-			if (t === "Rest it. If you do, choose 1 rested enemy Unit. Deal 2 damage to it.") {
+			if (t === "If you do, choose 1 rested enemy Unit. Deal 2 damage to it.") {
 				let mine = target
 				if (!mine) return false
 				target = chooseDmgTarget(card, eu.filter(c => c.rested), 2)
@@ -3352,7 +3361,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 				await dealDamage(card, target, 2)
 				return true
 			}
-			if (t === "Rest it. If you do, deal 2 damage to all enemy Units whose Lv. is equal to or lower than that Unit.") {
+			if (t === "If you do, deal 2 damage to all enemy Units whose Lv. is equal to or lower than that Unit.") {
 				const mine = mySort(targets, c => c.LEVEL())
 				if (mine.length < 1) return false
 				targets = mySort(eu, c => -c.LEVEL())
@@ -3367,16 +3376,21 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 				targets.forEach(async c => await dealDamage(u, c, 2))
 				return true
 			}
-			if (t === "Rest it. If you do, draw 1. This Unit gains <High-Maneuver> during this turn.") {
+			if (t === "If you do, draw 1. This Unit gains <High-Maneuver> during this turn.") {
 				if (p.deck.length < 1) return false
-				await rest(target, { rester: card })
+				rest(target, { rester: card })
 				await p.draw()
 				eotKw(u, "High-Maneuver")
 				return true
 			}
+			if (t === "If you have another (G Team)/(Preventer) Unit in play, that enemy Unit gets AP-2 during this turn.") {
+				rest(target, { rester: card })
+				if (fu.some(c => c.hasTrait("G Team") || c.hasTrait("Preventer"))) {
+					eotAP(ctx, target, -2)
+				}
+				return true
+			}
 			rest(target, { rester: card })
-			t = t.slice(mo[0].length)
-			if (t === "") return true
 			if (t === "Then, if there are 7 or more cards in your trash, it gets AP-2 during this turn.") {
 				if (p.trash.length < 7) return true
 				eotAP(ctx, target, -2)
@@ -3542,7 +3556,7 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		if (p.hand.length <= 3) await p.draw()
 		return true
 	}
-	if (t = "It gets AP-2 during this battle. If it has <High-Maneuver>, AP-6 instead.") {
+	if (t === "It gets AP-2 during this battle. If it has <High-Maneuver>, AP-6 instead.") {
 		target = eu.filter(c => c === attacker || c === defender)[0]
 		if (!target) return false
 		let ap_mod = target.hasKw("High-Maneuver") ? -6 : -2
@@ -5859,8 +5873,6 @@ function findCards(query) {
 	return results
 }
 
-void playGames()
-
 window.clamp = clamp
 window.compareDecks = compareDecks
 window.deck_stats = deck_stats
@@ -5877,3 +5889,5 @@ window.showDeck = showDeck
 window.toggleSettings = toggleSettings
 window.toggleSearch = toggleSearch
 window.zoom = zoom
+
+void playGames()

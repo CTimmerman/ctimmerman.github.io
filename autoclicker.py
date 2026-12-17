@@ -36,6 +36,7 @@ try:
     if click:
       mouse.move(*target, True)
       mouse.click()
+      # mouse.right_click()
     time.sleep(0.01)  # 0.0001 might be related to Windows 11 GameInput BSOD.
 except KeyboardInterrupt:
   pass

@@ -1,11 +1,11 @@
 {
-  "compilerOptions": {
-    "allowJs": true,
-    "checkJs": false,
-    "noEmit": true,
-    "noImplicitAny": false,
-    "target": "ES2025",
-    "strict": false
-  },
-  "include": ["gundam.js"]
+	"compilerOptions": {
+		"allowJs": true,
+		"checkJs": false,
+		"noEmit": true,
+		"noImplicitAny": false,
+		"target": "ES2025",
+		"strict": false
+	},
+	"include": ["gundam.js"]
 }
