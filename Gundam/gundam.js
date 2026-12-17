@@ -3,7 +3,7 @@ onbeforeunload = () => false
 const BANLIST = ["GD01-020"]
 const BANNED_PAIRS = [["ST01-010", "ST05-010"], ["GD01-008", "GD05-015"]]
 const RESTRICTED = { "ST02-016": 2 }
-const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 12-17"
+const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 12-18"
 document.title = TITLE
 let zoomed = ""
 
@@ -329,7 +329,7 @@ function compareDecks() {
 			continue
 		}
 		if (L1.trim() !== L2.trim()) {
-			if (!(L1 && L1[0] === "0" && L2 && L2[0] === "0")) log(`${L1} ≠ ${L2}`)
+			if ((L1[0] || 0) > 0 || (L2[0] || 0) > 0) log(`${L1} ≠ ${L2}`)
 		}
 		++i1
 		++i2
