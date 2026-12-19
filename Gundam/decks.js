@@ -607,26 +607,25 @@ https://exburst.dev/gundam/deck/152946
 1 GD03-018 GL8C6 Altron Gundam`,
 	`# Cees's AI (GP)
 2 ST03-016 GL3C2 Falmel
-1 GD05-126 GL6C1 Quiet Zero
+1 ST05-010 PL4C1 Mikazuki Augus
 3 GD05-085 GL5C1 Amuro Ray
 4 GD05-093 PL5C1 Char Aznable
+2 GD03-094 PL5C1 Zeheart Galette
 4 ST13-011 GL6C1 Haman Karn
-1 GD04-028 GL3C1 Zakrello
-2 GD06-030 GL3C2 Mahiroo
-1 GD01-030 GL3C2 Rick Dom
-2 GD02-062 PL4C2 Amida's Hyakuren
+3 ST05-006 PL3C2 Hyakuren
+4 GD06-030 GL3C2 Mahiroo
+4 GD02-062 PL4C2 Amida's Hyakuren
 2 GD02-068 PL4C2 Gundam Barbatos 3rd Form
-2 GD03-055 PL4C2 Gundam Hajiroboshi (2nd Form)
-4 GD05-058 PL4C3 Shiden Custom (Ryusei-Go)
-3 GD04-027 GL5C3 Bigro
+1 GD03-056 PL4C2 Gundam Barbatos Adapt
+1 ST09-007 PL5C3 Blast Impulse Gundam
 1 GD05-026 GL5C3 Gundam Aerial Rebuild
-1 GD04-055 PL5C3 Heine's Gouf Ignited
-2 ST05-001 PL6C4 Gundam Barbatos 4th Form
-1 ST14-008 GL6C4 Gundam Heavyarms Custom (EW)
+2 GD04-055 PL5C3 Heine's Gouf Ignited
+4 GD04-032 GL5C3 Xavier's Gyan Hakuji-Packs (GQ)
+1 GD02-055 PL5C4 Gundam Gusion Rebake
 4 GD04-017 GL6C5 Zeong
-3 GD04-022 GL7C4 Kikeroga (MS Mode) (GQ)
-2 GD03-050 PL7C6 Gundam Barbatos Lupus
-4 GD05-054 PL8C7 Alpha Azieru
+1 ST13-001 GL7C5 Qubeley
+4 GD03-050 PL7C6 Gundam Barbatos Lupus
+1 GD05-054 PL8C7 Alpha Azieru
 1 GD06-019 GL8C7 Turn X`,
 	`# Cees's AI (GR)
 3 ST13-016 GL2C1 Sodon

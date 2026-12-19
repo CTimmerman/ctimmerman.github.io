@@ -3,7 +3,7 @@ onbeforeunload = () => false
 const BANLIST = ["GD01-020"]
 const BANNED_PAIRS = [["ST01-010", "ST05-010"], ["GD01-008", "GD05-015"]]
 const RESTRICTED = { "ST02-016": 2 }
-const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 12-18"
+const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 12-19"
 document.title = TITLE
 let zoomed = ""
 
@@ -733,14 +733,18 @@ async function pair(unit, pilot, ctx = {}) {
 	}
 }
 
+/** TODO: Check "also treated as" on import of new cards. */
 function linksWith(unit, pilot) {
 	if (!pilot) return false
 	let pilot_name = getPilotName(pilot)
 	for (let part of unit.link.split("/")) {
 		if (part === `[${pilot_name}]`) return true // (Neil)
 		if (part === `[${pilot.name}]`) return true // (Machu)
+		if (pilot_name === "Neo Lorrnoke" && part === "Mu La Flaga") return true
+		if (pilot_name === "Ple-Twelve" && part === "Marida Cruz") return true
 		if (pilot_name === "Milliardo Peacecraft" && part === "Zechs Merquise") return true
 		if (pilot_name === "Quattro Bajeena" && part === "Char Aznable") return true
+		if (pilot_name === "Vidar" && part === "Gaelio Bauduin") return true
 		if (inStr(part, " Trait")) part = part.slice(0, -6)
 		if (pilot.hasTrait(part.slice(1, -1))) return true
 	}
@@ -3084,6 +3088,15 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		}
 
 		// process choice
+		if (mo = t.match(/^During this turn, when it receives enemy( battle)? damage, reduce it by (\d)\./)) {
+			if (myturn) target = targets.filter(c => !c.rested && !c.sick)[0]
+			else target = targets.filter(c => c.rested)[0]
+			// mandatory acts
+			if (act === "Destroyed" && !target) target = targets[0]
+			if (!target) return false
+			eotHP(target, mo[3])
+			return true
+		}
 		if (t === "Exile it from the game. If you do, choose 1 of your (Vagan) Units. It gets AP+2 during this turn.") {
 			let mine = fu.filter(c => !c.rested && !c.sick)[0]
 			if (!mine) return false
@@ -5177,15 +5190,20 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 				if (p.canUse(target)) break
 			}
 		}
-		if (t === "and return 1 to the top. Place the remaining card into your trash.") {
+		if (mo = t.match(/^and return 1 to the top\. Place the remaining card into your trash\. ?/)) {
+			let toHandInstead = (t === "and return 1 to the top. Place the remaining card into your trash. If there is a player with 3 or less Shields, add the card to your hand instead of returning it to your deck." && (p.shield.length <= 3 || en.shield.length <= 3))
 			if (!p.canUse(targets[1])) {
 				log("🗑️" + p.name + " trashes " + targets[1])
 				trash(targets[1])
 				p.deck = p.deck.slice(0, -1)
+				if (toHandInstead) await p.draw()
 			} else {
 				log("🗑️" + p.name + " trashes " + targets[0])
 				trash(targets[0])
-				p.deck = p.deck.slice(0, -2).concat(targets[1])
+				if (toHandInstead) {
+					p.deck = p.deck.slice(0, -2)
+					toHand(targets[1])
+				} else p.deck = p.deck.slice(0, -2).concat(targets[1])
 			}
 			return true
 		}
