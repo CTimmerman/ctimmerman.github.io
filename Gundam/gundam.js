@@ -5195,8 +5195,8 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 			if (!p.canUse(targets[1])) {
 				log("🗑️" + p.name + " trashes " + targets[1])
 				trash(targets[1])
-				p.deck = p.deck.slice(0, -1)
 				if (toHandInstead) await p.draw()
+				else p.deck = p.deck.slice(0, -1)
 			} else {
 				log("🗑️" + p.name + " trashes " + targets[0])
 				trash(targets[0])
