@@ -693,24 +693,24 @@ https://exburst.dev/gundam/deck/152946
 4 ST09-002 PL5C4 Force Impulse Gundam
 4 GD03-050 PL7C6 Gundam Barbatos Lupus`,
 	`# Cees's AI (PR)
+1 GD06-115 PL4C3 Teaching New Techniques
 1 GD04-109 RL5C3 Overwhelming Pressure
 4 GD06-113 RL5C4 Unsanctioned Ordnance
-1 GD02-094 PL4C1 Garrod Ran & Tiffa Adill
+2 GD03-095 PL4C1 Azee Gurumin
 2 ST05-010 PL4C1 Mikazuki Augus
 4 GD03-094 PL5C1 Zeheart Galette
-4 ST03-010 RL6C1 Full Frontal
-2 GD05-089 RL6C1 Master Asia
+1 ST03-010 RL6C1 Full Frontal
 1 GD05-039 RL3C2 Chaos Gundam
-3 ST05-006 PL3C2 Hyakuren
+4 ST05-006 PL3C2 Hyakuren
+4 ST08-005 RL3C2 Messer Type-F02 Minelayer
 2 GD02-062 PL4C2 Amida's Hyakuren
 2 ST05-002 PL4C2 Gundam Barbatos 2nd Form
 4 GD02-068 PL4C2 Gundam Barbatos 3rd Form
-2 GD05-035 RL5C3 Dragon Gundam
-2 GD03-066 PL5C3 Gundam Barbatos 5th Form (Ground Type)
-4 GD04-055 PL5C3 Heine's Gouf Ignited
-3 GD03-035 RL6C4 GFreD
-1 ST05-001 PL6C4 Gundam Barbatos 4th Form
-1 GD03-033 RL7C5 Providence Gundam
+2 GD06-040 RL4C2 Gundam Mk-Ⅱ
+1 GD01-051 RL4C2 Kshatriya
+1 GD05-035 RL5C3 Dragon Gundam
+3 GD03-066 PL5C3 Gundam Barbatos 5th Form (Ground Type)
+4 GD03-035 RL6C4 GFreD
 4 GD03-050 PL7C6 Gundam Barbatos Lupus
 3 GD03-034 RL8C7 GQuuuuuuX (Omega Psycommu)`,
 	`# Cees's AI (PW)

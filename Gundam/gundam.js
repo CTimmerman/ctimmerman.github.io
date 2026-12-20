@@ -3,7 +3,7 @@ onbeforeunload = () => false
 const BANLIST = ["GD01-020"]
 const BANNED_PAIRS = [["ST01-010", "ST05-010"], ["GD01-008", "GD05-015"]]
 const RESTRICTED = { "ST02-016": 2 }
-const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 12-19"
+const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 12-20"
 document.title = TITLE
 let zoomed = ""
 
@@ -274,6 +274,7 @@ function isGoodTrade(att, def) {
 	return false
 }
 
+/** Battle FX */
 async function battle(att, def) {
 	if (delay === 0) return
 	await render()
@@ -309,31 +310,29 @@ async function battle(att, def) {
 	overlay.style.display = "none"
 }
 
+/** Sort and compare decks in log. */
 function compareDecks() {
 	delay = 1
-	const deck1 = decks[p1deck.value].split("\n")
-	const deck2 = decks[p2deck.value].split("\n")
-	log(`\nDeck 1: ${decks[p1deck.value]}\nDeck 2: ${decks[p2deck.value]}\nDiffs:`)
-	let i1 = 0
-	let i2 = 0
-	while (i1 < 1000) {
-		const L1 = deck1[i1] || ""
-		const L2 = deck2[i2] || ""
-		if (!L1 && !L2) break
-		if (L1 && L1[0] === "#") {
-			++i1
-			continue
-		}
-		if (L2 && L2[0] === "#") {
-			++i2
-			continue
-		}
-		if (L1.trim() !== L2.trim()) {
-			if ((L1[0] || 0) > 0 || (L2[0] || 0) > 0) log(`${L1} ≠ ${L2}`)
-		}
-		++i1
-		++i2
+
+	let [deck1, errs1, deckname1] = parseDecklist(decks[p1deck.value])
+	let [deck2, errs2, deckname2] = parseDecklist(decks[p2deck.value])
+	deck1 = sortDeck(deck1)
+	deck2 = sortDeck(deck2)
+	log(`\n${deckname1} vs ${deckname2} diffs:`)
+	const counts = deck => {
+		const map = new Map()
+		for (const c of deck)
+			map.set(c.id, (map.get(c.id) || 0) + 1)
+		return map
 	}
+	const ac = counts(deck1), bc = counts(deck2)
+	const ids = new Set([...ac.keys(), ...bc.keys()])
+	for (const id of ids) {
+		const x = ac.get(id) || 0
+		const y = bc.get(id) || 0
+		if (x !== y) log(`${x} ≠ ${y} ${id} ${CARDS[id].name}`)
+	}
+
 	setSpeed()
 }
 
@@ -528,6 +527,9 @@ async function honeDeck() {
 	return true
 }
 
+/** Takes newline-separated deck list string. Logs errors if strict.
+ * Returns [cards_list, error_list, deck_name]
+ */
 function parseDecklist(decklist, strict = false, p = p1) {
 	let alerts = []
 	const basic_lv2s = []
@@ -574,15 +576,8 @@ function decklist_get(name) {
 	return [decklist, index]
 }
 
-function showDeck(name) {
-	window.pause = (window.pause || 0) + 1
-	let html = `<div onclick="overlay.style.display = 'none'; window.pause = 0" style="width:100%; height:100%; background-color: var(--tbgcolor);">`
-	overlay.style.display = "block"
-	let [decklist, _] = decklist_get(name)
-	let oldcid = cid
-	let [fulldeck, alerts, deckname] = parseDecklist(decklist, true)
-	html += deckname
-	let deck = fulldeck.toSorted(
+function sortDeck(fulldeck) {
+	return fulldeck.toSorted(
 		(a, b) => {
 			for (const c of deckOrder.value) {
 				if (c === "T") {
@@ -602,6 +597,17 @@ function showDeck(name) {
 			return 0
 		}
 	)
+}
+
+function showDeck(name) {
+	window.pause = (window.pause || 0) + 1
+	let html = `<div onclick="overlay.style.display = 'none'; window.pause = 0" style="width:100%; height:100%; background-color: var(--tbgcolor);">`
+	overlay.style.display = "block"
+	let [decklist, _] = decklist_get(name)
+	let oldcid = cid
+	let [fulldeck, alerts, deckname] = parseDecklist(decklist, true)
+	html += deckname
+	let deck = sortDeck(fulldeck)
 	const cols = deckOrder.value[0]
 	let spliton = cols === "T" ? deck[0].type : cols === "L" ? deck[0].level : deck[0].cost
 	let left = 10
@@ -696,9 +702,9 @@ function rndPick(arr) {
 // var Type;
 // (function (Type) {
 // 	Type[Type["RESOURCE"] = 0] = "RESOURCE";
-//     Type[Type["BASE"] = 1] = "BASE";
-//     Type[Type["COMMAND"] = 2] = "COMMAND";
-//     Type[Type["PILOT"] = 3] = "PILOT";
+//	 Type[Type["BASE"] = 1] = "BASE";
+//	 Type[Type["COMMAND"] = 2] = "COMMAND";
+//	 Type[Type["PILOT"] = 3] = "PILOT";
 // 	Type[Type["UNIT"] = 4] = "UNIT";
 // 	Type[Type["UNITTOKEN"] = 5] = "UNITTOKEN";	
 // })(Type || (Type = {}));
@@ -3298,6 +3304,11 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 			await targets[0].owner.deployToken(ctx, "Nu Gundam")
 			return true
 		}
+		if (t === "Destroy them.") {
+			ctx = { ...ctx, destroyer: card }
+			for (target of targets) await destroy(target, ctx)
+			return true
+		}
 		if (mo = t.match(/^Base/)) {
 			if (!p.base || p.base.rested) return false
 			if (t === "Base. Rest it. If you do, choose 1 enemy Unit that is Lv.4 or lower. It gets AP-2 during this battle.") {
@@ -5785,7 +5796,7 @@ function showStats() {
 	const stats = Object.entries(deck_stats).sort(sortStats)
 	for (let i = 0; i < stats.length; ++i) {
 		const [name, s] = stats[i]
-		msg += `<br>\n${1 + i}. <a href="#" onclick='showDeck(\"${escapeHTML(name)}\"); event.preventDefault()'>${name}</a>: ${Math.floor(s[0] / (s[0] + s[1] + s[2]) * 100)}% ${s}${!deck_winturns[name] ? "" : " " + Math.ceil(deck_winturns[name].reduce((tot, a) => tot + a, 0) / (deck_winturns[name].length) / 2)}`
+		msg += `<br>\n${1 + i}. <a href="#" onclick='showDeck(\"${escapeHTML(name)}\"); event.preventDefault()'>${name}</a>: ${(s[0] / (s[0] + s[1] + s[2]) * 100).toFixed(2)}% ${s}${!deck_winturns[name] ? "" : " " + Math.ceil(deck_winturns[name].reduce((tot, a) => tot + a, 0) / (deck_winturns[name].length) / 2)}`
 	}
 	log(msg, false, false, false, false)
 	setSpeed()
