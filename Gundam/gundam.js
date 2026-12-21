@@ -3,7 +3,7 @@ onbeforeunload = () => false
 const BANLIST = ["GD01-020"]
 const BANNED_PAIRS = [["ST01-010", "ST05-010"], ["GD01-008", "GD05-015"]]
 const RESTRICTED = { "ST02-016": 2 }
-const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 12-20"
+const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 12-21"
 document.title = TITLE
 let zoomed = ""
 
@@ -1797,7 +1797,8 @@ async function actionStep() {
 		let level = p.resource.length
 		let ran = false
 		const targets = p.hand.filter(c => c.type === "COMMAND").concat(p.battle).concat(p.base)
-		shuffle(targets)
+		// trash > hand size
+		// shuffle(targets)
 		for (const c of targets) {
 			if (!c) continue
 			let t = c.text + (c.pilot ? c.pilot.text : "")
@@ -1806,6 +1807,7 @@ async function actionStep() {
 			let old_spent = spent
 			let we_spent = 0
 			if (c.type === "COMMAND") {
+				// The only reduced cost action draws, which could have been done in Main.
 				if (c.LEVEL() > level || cost > level) continue
 				if (await p.pay(cost, c, false)) {
 					we_spent = spent
@@ -1817,6 +1819,7 @@ async function actionStep() {
 						await p.paid(cost, c)  // log payment
 						await publish("play and activate", p.battle, { active_card: c })
 					} else {
+						if (c.id === "ST10-014") log("Refunding ST10-014", false, true, true)
 						refund = true
 					}
 				}
@@ -1846,7 +1849,7 @@ async function actionStep() {
 					for (let i = 0; i < cost; ++i) {
 						r = p.resource[i]
 						if (!r) {
-							log(`FIXME: While refunding ${c.id} cost ${cost} spent ${spent} we spent ${we_spent} r/res ${p.resource.filter(c => c.rested).length}/${p.resource.length}`, false, true, true)
+							log(`FIXME: While refunding ${c} cost ${cost} spent ${spent} we spent ${we_spent} r/res ${p.resource.filter(c => c.rested).length}/${p.resource.length}`, false, true, true)
 							debugger
 							throw Error(`spent: ${spent.length} on ${c.id} cost: ${cost} i: ${i} does not exist?!`)
 						}
@@ -3825,9 +3828,9 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		return true
 	}
 	// Attack
-	if (t === "Activate [Main] on the card paired with this Unit.") {
+	if (mo = t.match(/Activate \[(.+?)\] on the card paired with this Unit./)) {
 		if (!u.pilot) return false
-		await runCard(u.pilot, "Main")
+		await runCard(u.pilot, mo[1])
 		return true
 	}
 
@@ -3986,6 +3989,12 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		target = await chooseCard(mySort(p.trash.filter(c => c.hasTrait("Alphacide") && c.isUnit() && c.LEVEL() <= 5), c => -c.LEVEL()))
 		if (!target || !await p.pay(2, card, true, t)) return false
 		await p.deployFromTrash(ctx, target)
+		return true
+	}
+	if (t === "③, rest this Unit: If you have another (Dianna Counter) Unit in play, choose 1 enemy Unit that is Lv.4 or lower. Rest it.") {
+		if (!fu.some(c => c !== u && c.hasTrait("Dianna Counter"))) return false
+		target = await chooseCard(eu.filter(c => !c.rested && c.LEVEL() <= 4))
+		if (!target || !await p.pay(3, card, true, t)) return false
 		return true
 	}
 	if (t === "Discard 1 (Zeon)/(Neo Zeon) Unit card: If a Pilot is not paired with this Unit, choose 1 (Newtype) Pilot card that is Lv.3 or lower from your trash. Pair it with this Unit.") {

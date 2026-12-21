@@ -563,23 +563,23 @@ https://exburst.dev/gundam/deck/152946
 3 GD03-010 BL8C6 Full Armor Unicorn Gundam (Destroy Mode)
 1 GD03-034 RL8C7 GQuuuuuuX (Omega Psycommu)`,
 	`# Cees's AI (BW)
+2 GD03-101 BL3C1 A Healthy Curiosity
 4 ST04-012 WL4C2 Striker Pack
-3 GD06-098 WL4C1 Duo Maxwell
+4 GD01-100 BL4C3 A Show of Resolve
+1 ST10-014 BL4C4 Unlocking the Development Diagram
+2 GD01-117 WL5C2 The Witch and the Bride
 4 GD06-082 BL5C1 Athrun Zala
 4 GD01-088 BL5C1 Banagher Links
 2 GD06-083 BL5C1 Challia Bull (GQ)
 4 GD05-081 BL5C1 Kira Yamato
-1 EB01-056 WL3C2 Gundam Geminass 01
+2 GD01-018 BL3C2 ReZEL
+3 GD06-075 WL3C2 Serpent
 4 GD06-064 WL3C3 Altron Gundam (EW)
-4 GD05-009 BL4C2 Gun Blaster
-2 GD01-013 BL4C2 Gundam
-1 GD06-069 WL4C3 SUMO Silver Type
-4 GD05-001 BL6C4 V2 Gundam
-3 GD01-066 WL7C5 Justice Gundam
+1 ST01-001 BL4C3 Gundam
+4 GD03-016 BL5C3 Full Armor Unicorn Gundam (Unicorn Mode)
 2 GD06-007 BL7C5 Kikeroga (MS Mode) (GQ)
-4 GD05-006 BL7C6 Hashmal
-1 GD03-076 WL8C6 Freedom Gundam (METEOR)
-3 GD04-004 BL8C7 Psycho Gundam Mk-Ⅱ`,
+3 GD06-002 BL7C6 Infinite Justice Gundam
+4 GD03-010 BL8C6 Full Armor Unicorn Gundam (Destroy Mode)`,
 	`# Cees's AI (G)
 1 ST13-016 GL2C1 Sodon
 3 GD06-105 GL5C3 Grace Under Pressure
