@@ -1,7 +1,7 @@
 // Thanks to ChatGPT for this AST-based check which integrates with ESLint and is more thorough than my regex solution.
 const asyncFunctions = new Set([
-	'chooseCard', 'destroy', 'sleep', 'activate', 'battle',
-	'pair', 'recover', 'breakShield', 'deploy', 'deployFromTrash',
+	'chooseCard', 'destroy', 'sleep', 'activate', 'battle', 'mutateDeck', 'honeDeck',
+	'pair', 'recover', 'breakShield', 'deploy', 'deployFromHand', 'deployFromTrash', 'deployToken',
 	'draw', 'discard', 'paid', 'pay', 'placeEXResource',
 	'loadCards', 'loadNewCards', 'render', 'attackStep',
 	'actionStep', 'doBattle', 'dealBattleDamage', 'dealDamage',

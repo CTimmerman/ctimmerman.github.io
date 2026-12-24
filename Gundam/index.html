@@ -291,7 +291,7 @@
 			<input id="volume" type="range" value="0.1" min="0" max="1" step="0.1" onchange="setVolume()" /><br>
 		</div>
 		<div>
-			<label for="ngames">Games</label> <input id="ngames" type="number" value="1" min="1" max="99999"
+			<label for="ngames">Games</label> <input id="ngames" type="number" value="99999" min="1" max="99999"
 				style="width: 55px;" onchange="games = this.value" oninput="clamp(this)" />
 			<label for="nspeed">Speed</label> <input id="nspeed" type="number" value="50" min="0" max="100"
 				style="width: 40px;" onchange="setSpeed()" oninput="clamp(this)" />%
@@ -318,9 +318,10 @@
 			</select>
 		</div><br>
 		<div>
-			<button id="bhone" onclick="stop = false; setTimeout(honeDeck, 0)">⚔️Hone P1 deck</button>/<input id="nhone"
-				type="number" value="1" min="0" max="999" style="width: 40px;" oninput="clamp(this)" />
-			<input id="autoexpandcolor" type="checkbox"><label for="autoexpandcolor" title="Consider all valid cards while honing">All</label>
+			<button id="bhone" onclick="stop = false; setTimeout(honeDeck, 0)">⚔️Hone P1 deck</button> <input id="vsP2"
+				type="checkbox" /><label for="vsP2" title="vs P2">VS</label>
+			<input id="autoexpandcolor" type="checkbox" checked="checked"><label for="autoexpandcolor"
+				title="Consider all valid cards while honing">All</label>
 			<button onclick="compareDecks()">⇄Compare decks</button>
 		</div>
 		<div id="dstatus"></div>

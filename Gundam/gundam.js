@@ -3,7 +3,7 @@ onbeforeunload = () => false
 const BANLIST = ["GD01-020"]
 const BANNED_PAIRS = [["ST01-010", "ST05-010"], ["GD01-008", "GD05-015"]]
 const RESTRICTED = { "ST02-016": 2 }
-const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 12-21"
+const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 12-24"
 document.title = TITLE
 let zoomed = ""
 
@@ -278,7 +278,7 @@ function isGoodTrade(att, def) {
 async function battle(att, def) {
 	if (delay === 0) return
 	await render()
-	/* Too much hassle to move the pilots at well
+	/* Too much hassle to move the pilots as well
 	const e = getel(att)
 	const old_top = e.style.top
 	const old_left = e.style.left
@@ -340,18 +340,20 @@ function compareDecks() {
  * 🧪Mutant 455 vs original: 137%
  * ⚔️9/999 upgrades in 230.97m. ETA 25406.60m
  */
-async function mutateDeck() {
+async function mutateDeck(fixedOpponent = false, target_ratio = 1.04) {
 	if (!window.game_over) {
 		alert("Please end the current games before testing.")
 		return
 	}
 	let version = 0
 	let better = false
+	let ratio = 0.0
+	let deck_index = p1deck.value
 	// 6000+ is a common place to find improvements to a good AI deck.
-	while (version < 99999 && !window.stop) {
+	while (version < 99_999 && !window.stop) {
 		++version
 		delay = 1
-		let decklist = p1deck.value < 0 ? decks[rnd(0, decks.length - 1)] : decks[p1deck.value]
+		let decklist = p1deck.value < 0 ? decks[rnd(0, decks.length - 1)] : decks[deck_index]
 		let lines = decklist.split("\n")
 		log(`\n🧪Mutating ${lines[0]}, v${version}`)
 		let fulldeck = []
@@ -362,8 +364,8 @@ async function mutateDeck() {
 		let dl = ""
 		let changes = 0
 		let lastline = -1
-		let changelog = []
-			;[fulldeck, alerts, deckname] = parseDecklist(decklist)
+		let changelog = [];
+		[fulldeck, alerts, deckname] = parseDecklist(decklist)
 		// // Autofix deck length -- don't do on every deck reload.
 		// let mo = null
 		// for (let fault of alerts) {
@@ -376,6 +378,11 @@ async function mutateDeck() {
 		let oldalerts = new Set(alerts)
 		let maxchanges = rndPick([2, 4])
 		do {
+			// Skip first mutant to return base ratio.
+			if (target_ratio === 0.0) {
+				dl = lines.join("\n")
+				break
+			}
 			tries += 1
 			let i = rnd(0, lines.length - 1)
 			if (i === lastline) continue
@@ -393,8 +400,8 @@ async function mutateDeck() {
 			let change = `${oldcount} ➜ ${lines[i]}`
 			log(change)
 			changelog.push(change)
-			dl = lines.join("\n")
-				;[fulldeck, alerts, deckname] = parseDecklist(dl)
+			dl = lines.join("\n");
+			[fulldeck, alerts, deckname] = parseDecklist(dl)
 			changes += 1
 			delta = d
 		} while (changes < maxchanges && tries < 99_999)
@@ -408,16 +415,16 @@ async function mutateDeck() {
 			// }
 		}
 		localStorage.setItem("mutantDeck", `# Mutant deck\n` + dl)
-		addCustomDeck()
+		addCustomDeck();
 		// log(`🧪Mutated ${lines[0]} in ${tries} cycles:\n${lines.slice(1).join("\n")}\n${alerts}`)
 		// Test mutant
-		p2deck.value = [...p2deck.options].find(o => o.innerHTML === "Mutant deck").value
+		(fixedOpponent ? p1deck : p2deck).value = [...p1deck.options].find(o => o.innerHTML === "Mutant deck").value
 		nspeed.value = 100
 		volume.value = 0
 		// Mirrormatch standard deviation sqrt(games) / 2 = 13 wins more or less than 350 (700 games / 2 players).
 		let p1w = 0
 		let p2w = 0
-		let ratio = 0.0
+		ratio = 0.0
 		// sample and verify
 		ngames.value = 25
 		// AI (B) is unstable at 17900
@@ -427,14 +434,14 @@ async function mutateDeck() {
 			await playGames()
 			p1w += player_wins[0]
 			p2w += player_wins[1]
-			ratio = p2w / p1w  // inf
+			ratio = fixedOpponent ? p1w / p2w : p2w / p1w  // inf
 			// ratio = p2w / (p1w + p2w)
-			if (ratio < 1.04) break
+			if (ratio < target_ratio) break
 		}
 		delay = 1
 		log(`🧪Mutant ${version} / ${p1w + p2w} games: ${(100 * ratio).toFixed(2)}%\n${changelog.join("\n")}`, true, false, true)
-		if (p1w + p2w >= batches * ngames.value) {
-			log(`✅Saving ${Math.floor(100 * ratio)}% mutant ${version} as custom deck 3 after ${p1w + p2w} games\n${changelog.join("\n")}`, true, true, true)
+		if (ratio >= target_ratio && p1w + p2w >= batches * ngames.value) {
+			log(`✅Saving ${(100 * ratio).toFixed(2)}% mutant ${version} as custom deck 3 after ${p1w + p2w} games\n${changelog.join("\n")}`, true, true, true)
 			localStorage.setItem("customDeck3", `# Custom deck 3\n` + lines.slice(1).join("\n"))
 			addCustomDeck()
 			better = true
@@ -442,7 +449,7 @@ async function mutateDeck() {
 		}
 	}
 	setSpeed()
-	return better
+	return ratio
 }
 
 function eta(s) {
@@ -477,9 +484,10 @@ function eta(s) {
  * 37 upgrades in 1094.73m
  */
 async function honeDeck() {
-	let upgrades = parseInt(nhone.value)
+	let upgrades = 9999
 	bhone.disabled = true
 	const deckname = p1deck.options[p1deck.selectedIndex].text
+	const fixedOpponent = vsP2.checked
 	const hone_start = new Date()
 	let better = false
 	if (window.autoexpandcolor.checked) {
@@ -502,23 +510,26 @@ async function honeDeck() {
 		decks[decki] = decklist
 	}
 	log(`⚔️Honing ${deckname} x${upgrades} ${hone_start}, ETA ${eta(upgrades * 8 * 60)}`, true, true, true)
+	let target_ratio = fixedOpponent ? 0.0 : 1.04
 	for (var i = 1; !window.stop && i <= upgrades; ++i) {
 		bhone.innerHTML = `<span class="rotY">⚔️</span>Honing P1 deck ${i}`
-		better = await mutateDeck()
+		if (fixedOpponent && i > 1) p1deck.value = [...p1deck.options].filter(o => o.innerText === "Custom deck 3")[0].value
+		let ratio = await mutateDeck(fixedOpponent, target_ratio)
+		better = ratio >= target_ratio
+		if (better) target_ratio = ratio + 0.04
 		const sspent = (new Date() - hone_start) / 1000
 		if (!better) {
 			log(`✅${deckname} seems optimal after ${i - 1} upgrades in ${eta(sspent)}.` + (window.autoexpandcolor.checked ? "" : " Try adding 0-count cards to consider."), true, true, true)
 			break
 		}
 		// better
-		upgrades = parseInt(nhone.value)
 		let sleft = sspent / i * (upgrades - i)
 		log(`⚔️${i}/${upgrades} upgrade attempts on ${new Date()} in ${sspent.toFixed(2)}m. ETA ${eta(sleft)}`, true, true, true)
 		p1deck.value = [...p1deck.options].filter(o => o.innerText === "Custom deck 3")[0].value
 	}
 	p1deck.value = [...p1deck.options].filter(o => o.innerText === deckname)[0].value
 	if (better || window.stop) {
-		p2deck.value = [...p2deck.options].filter(o => o.innerText === "Custom deck 3")[0].value
+		(fixedOpponent ? p1deck : p2deck).value = [...p2deck.options].filter(o => o.innerText === "Custom deck 3")[0].value
 		log(`⚔️Honed ${deckname} as Custom deck 3 on ${new Date()}`, true, true)
 		compareDecks()
 	}
@@ -1205,8 +1216,8 @@ class Player {
 		if (pid === 1) deck = p1deck.value < 0 ? decks[rnd(0, decks.length - 1)] : decks[p1deck.value]
 		if (pid === 2) deck = p2deck.value < 0 ? decks[rnd(0, decks.length - 1)] : decks[p2deck.value]
 		this.loadDeck(deck)
-		if (this.deck.length < 1) {
-			log(`🚩FIXME: Empty deck ${deck}`, true, true)
+		if (this.deck.length < 5) {
+			log(`🚩FIXME: Deck length < 5: ${deck}`, true, true)
 		}
 		// Maybe still useful for fuzzing.
 		// for (let i = 0; i < 50; ++i) {
@@ -1819,7 +1830,7 @@ async function actionStep() {
 						await p.paid(cost, c)  // log payment
 						await publish("play and activate", p.battle, { active_card: c })
 					} else {
-						if (c.id === "ST10-014") log("Refunding ST10-014", false, true, true)
+						// if (c.id === "ST10-014") log("Refunding ST10-014", false, true, true)
 						refund = true
 					}
 				}
@@ -2672,12 +2683,12 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 			eotKw(u, "At the end of the turn, choose 2 of your Resources. Set them as active.")
 			return true
 		}
-		if (mo = t.match(/^set this Unit as active. ?/)) {
-			await activate(u)
-			t = t.slice(mo[0].length)
-			if (t === "") return true
-			target = u
-		}
+	}  // if
+	if (mo = t.match(/^set this Unit as active. ?/)) {
+		await activate(u)
+		t = t.slice(mo[0].length)
+		if (t === "") return true
+		target = u
 	}
 	if (t === `Draw 1. Then, if there are 2 or more cards with "A Healthy Curiosity" in their card name in your trash, choose 1 enemy Unit with 4 or less HP. Rest it.`) {
 		if (p.deck.length < 1) return false

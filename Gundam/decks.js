@@ -581,30 +581,24 @@ https://exburst.dev/gundam/deck/152946
 3 GD06-002 BL7C6 Infinite Justice Gundam
 4 GD03-010 BL8C6 Full Armor Unicorn Gundam (Destroy Mode)`,
 	`# Cees's AI (G)
-1 ST13-016 GL2C1 Sodon
-3 GD06-105 GL5C3 Grace Under Pressure
-3 GD06-087 GL4C1 Merrybell Gadget
+4 GD06-105 GL5C3 Grace Under Pressure
+1 GD06-087 GL4C1 Merrybell Gadget
 4 GD05-085 GL5C1 Amuro Ray
 4 GD05-088 GL5C1 Prospera Mercury
-1 GD04-085 GL5C1 Suletta Mercury
-3 ST13-011 GL6C1 Haman Karn
-1 GD02-035 GL2C1 Police Zaku (Armored RRU Type)
+4 GD04-085 GL5C1 Suletta Mercury
+4 ST13-011 GL6C1 Haman Karn
 1 GD04-028 GL3C1 Zakrello
-1 EB01-035 GL3C2 Gundam Lfrith Thorn
+1 ST03-006 GL3C2 Char's Zaku Ⅱ
 4 GD06-030 GL3C2 Mahiroo
-1 GD01-030 GL3C2 Rick Dom
-1 GD01-031 GL4C2 Gelgoog
 1 EB01-026 GL4C2 Gundam Astaroth Origin
-1 ST06-006 GL4C2 Red Gundam
-4 GD04-027 GL5C3 Bigro
-2 GD03-026 GL5C3 Gundam Dynames
-1 GD04-021 GL5C3 Gundam Lfrith Thorn
-3 GD04-032 GL5C3 Xavier's Gyan Hakuji-Packs (GQ)
-1 GD05-021 GL6C5 Gundam AGE-2 Double Bullet
-1 GD04-017 GL6C5 Zeong
+1 GD04-027 GL5C3 Bigro
+4 GD04-032 GL5C3 Xavier's Gyan Hakuji-Packs (GQ)
+3 GD05-021 GL6C5 Gundam AGE-2 Double Bullet
+4 GD04-017 GL6C5 Zeong
 4 GD01-027 GL7C5 Big Zam
-3 GD04-024 GL7C5 Gundam Aerial Rebuild
-1 GD03-018 GL8C6 Altron Gundam`,
+2 GD04-024 GL7C5 Gundam Aerial Rebuild
+1 GD05-018 GL8C7 Gundam Calibarn
+3 GD06-019 GL8C7 Turn X`,
 	`# Cees's AI (GP)
 2 ST03-016 GL3C2 Falmel
 1 ST05-010 PL4C1 Mikazuki Augus
@@ -633,22 +627,23 @@ https://exburst.dev/gundam/deck/152946
 2 GD04-109 RL5C3 Overwhelming Pressure
 4 GD06-113 RL5C4 Unsanctioned Ordnance
 1 EB01-067 GL4C1 Asuna Elmarit
+1 ST07-011 GL4C1 Lockon Stratos (Neil)
 2 GD05-085 GL5C1 Amuro Ray
 3 GD06-088 RL5C1 Judau Ashta
+1 ST03-010 RL6C1 Full Frontal
+1 ST13-011 GL6C1 Haman Karn
 1 GD06-045 RL3C2 Core Base
 3 GD06-030 GL3C2 Mahiroo
 1 ST08-005 RL3C2 Messer Type-F02 Minelayer
 3 GD03-047 RL4C2 DINN (Commander Type)
-1 GD03-048 RL4C2 GFreD
 4 ST13-002 GL4C3 Elmeth
 1 ST06-001 RL5C3 GQuuuuuuX (Omega Psycommu)
-4 GD04-032 GL5C3 Xavier's Gyan Hakuji-Packs (GQ)
-1 ST02-001 GL6C4 Wing Gundam
+3 GD04-032 GL5C3 Xavier's Gyan Hakuji-Packs (GQ)
+4 GD03-035 RL6C4 GFreD
 2 ST13-006 RL6C5 Gundam Aerial
-4 GD04-017 GL6C5 Zeong
 1 GD03-041 RL7C6 Patulia
-4 GD03-034 RL8C7 GQuuuuuuX (Omega Psycommu)
-2 GD06-019 GL8C7 Turn X`,
+2 GD06-019 GL8C7 Turn X
+4 GD06-033 RL9C8 ZZ Gundam`,
 	`# Cees's AI (GW)
 2 ST03-016 GL3C2 Falmel
 4 ST04-012 WL4C2 Striker Pack
