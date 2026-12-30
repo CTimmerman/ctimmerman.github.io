@@ -3,7 +3,7 @@ onbeforeunload = () => false
 const BANLIST = ["GD01-020"]
 const BANNED_PAIRS = [["ST01-010", "ST05-010"], ["GD01-008", "GD05-015"]]
 const RESTRICTED = { "ST02-016": 2 }
-const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 12-24"
+const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 12-30"
 document.title = TITLE
 let zoomed = ""
 
@@ -109,6 +109,15 @@ function unescapeHTML(unsafe) {
 		.replaceAll("&gt;", ">")
 		.replaceAll("&quot;", '"')
 		.replaceAll("&#039;", "'")
+}
+function escapeRx(unsafe) {
+	return (unsafe || "")
+		.replaceAll("\\", "\\\\")
+		.replaceAll("(", "\(")
+		.replaceAll(")", "\)")
+		.replaceAll("[", "\[")
+		.replaceAll("]", "\]")
+		.replaceAll(".", "\.")
 }
 
 function clear(card) {
@@ -336,7 +345,7 @@ function compareDecks() {
 	setSpeed()
 }
 
-/** Tries several alternate deck versions and saves any better one as custom deck 3.
+/** Tries alternate deck versions and saves any better one as custom deck 3.
  * 🧪Mutant 455 vs original: 137%
  * ⚔️9/999 upgrades in 230.97m. ETA 25406.60m
  */
@@ -350,7 +359,7 @@ async function mutateDeck(fixedOpponent = false, target_ratio = 1.04) {
 	let ratio = 0.0
 	let deck_index = p1deck.value
 	// 6000+ is a common place to find improvements to a good AI deck.
-	while (version < 99_999 && !window.stop) {
+	while (version < 999_999 && !window.stop) {
 		++version
 		delay = 1
 		let decklist = p1deck.value < 0 ? decks[rnd(0, decks.length - 1)] : decks[deck_index]
@@ -414,7 +423,8 @@ async function mutateDeck(fixedOpponent = false, target_ratio = 1.04) {
 			continue
 			// }
 		}
-		localStorage.setItem("mutantDeck", `# Mutant deck\n` + dl)
+		mutantDeck = `# Mutant deck\n` + dl
+		// localStorage.setItem("mutantDeck", `# Mutant deck\n` + dl)
 		addCustomDeck();
 		// log(`🧪Mutated ${lines[0]} in ${tries} cycles:\n${lines.slice(1).join("\n")}\n${alerts}`)
 		// Test mutant
@@ -510,7 +520,7 @@ async function honeDeck() {
 		decks[decki] = decklist
 	}
 	log(`⚔️Honing ${deckname} x${upgrades} ${hone_start}, ETA ${eta(upgrades * 8 * 60)}`, true, true, true)
-	let target_ratio = fixedOpponent ? 0.0 : 1.04
+	let target_ratio = fixedOpponent ? 0.0 : 1.035
 	for (var i = 1; !window.stop && i <= upgrades; ++i) {
 		bhone.innerHTML = `<span class="rotY">⚔️</span>Honing P1 deck ${i}`
 		if (fixedOpponent && i > 1) p1deck.value = [...p1deck.options].filter(o => o.innerText === "Custom deck 3")[0].value
@@ -1153,12 +1163,13 @@ class Card {
 // const DECKS = await response.json() // No multiline strings
 import { DECKS } from "./decks.js"
 let decks = DECKS.slice()
+let mutantDeck = ''
 
 function addCustomDeck() {
 	decks = decks.slice(0, DECKS.length)  // Keep added cards but reload custom decks.
 	let p1v = p1deck.value || -1
 	let p2v = p2deck.value || -1
-	let mutantDeck = localStorage.getItem("mutantDeck")
+
 	if (mutantDeck) decks.push(mutantDeck)
 	for (let slot of ["", "1", "2", "3"]) {
 		let customDeck = localStorage.getItem("customDeck" + slot)
@@ -4350,6 +4361,11 @@ async function runCard2(card, act, clause = "", t = "", ctx = {}) {
 		await p.discard(ctx)
 		return true
 	}
+	if (t === "destroy every enemy player's Base.") {
+		if (!en.base) return false
+		await destroy(en.base, { ...ctx, destroyer: card })
+		return true
+	}
 	// When Linked
 	if (mo = t.match(/^[Dd]raw (\d). If you do, discard (\d).$/)) {
 		// not optional! if (p.deck.length < mo[1]) return false
@@ -5920,6 +5936,19 @@ function findCards(query) {
 	}
 	searchresults.innerHTML = html
 	return results
+}
+
+window.checkCoverage = async () => {
+	for (let id of Object.keys(CARDS)) {
+		let c = p1.getCard(id)
+		//for (let mo of [...c.text.matchAll(/\[(.+?)\]/g)]) {
+		//  await run(c, escapeRx(mo[1]), "", { destroyer: c })
+		for (let act of ["Action", "Activate Action", "Activate Main", "Attack", "Burst", "Deploy", "Destroyed", "During Link", "During Pair", "Main", "When Linked", "When Paired"]) {
+			await run(c, act, "", { destroyer: c })
+		}
+		// TODO: When...
+		await run(c, "", " destroys an enemy Unit with battle damage, ")
+	}
 }
 
 window.clamp = clamp
