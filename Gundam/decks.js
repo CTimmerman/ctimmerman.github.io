@@ -601,7 +601,8 @@ https://exburst.dev/gundam/deck/152946
 3 GD06-019 GL8C7 Turn X`,
 	`# Cees's AI (GP)
 2 ST03-016 GL3C2 Falmel
-2 EB01-067 GL4C1 Asuna Elmarit
+1 GD06-105 GL5C3 Grace Under Pressure
+1 EB01-067 GL4C1 Asuna Elmarit
 1 GD04-087 GL4C1 Elan Ceres (Enhanced Person Number 5)
 2 ST05-010 PL4C1 Mikazuki Augus
 3 GD05-085 GL5C1 Amuro Ray

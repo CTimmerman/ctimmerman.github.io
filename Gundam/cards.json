@@ -1512,7 +1512,7 @@
         "link": "",
         "name": "Kudelia Aina Bernstein & Isaribi",
         "text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand. Then, you may choose 1 active friendly blue (G Generation) Unit and 1 enemy Unit. Rest them.",
-        "traits": [],
+        "traits": ["G Generation", "Warship"],
         "type": "BASE",
         "zones": [
             "Space"
@@ -1528,7 +1528,7 @@
         "link": "",
         "name": "Kycilia Zabi & Gwazine",
         "text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Once per Turn]When a friendly (G Generation) Unit links, it gains <Repair 2> during this turn.\n(At the end of your turn, this Unit recovers the specified number of HP.)",
-        "traits": [],
+        "traits": ["G Generation", "Warship"],
         "type": "BASE",
         "zones": [
             "Space"
@@ -1544,7 +1544,7 @@
         "link": "",
         "name": "Marina Ismail & Ptolemaios 2",
         "text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\n[Once per Turn]During your turn, when a friendly green (G Generation) Unit destroys an enemy Unit with battle damage, choose 1 friendly Unit. It recovers 2 HP.",
-        "traits": [],
+        "traits": ["G Generation", "Warship"],
         "type": "BASE",
         "zones": [
             "Space",
@@ -1561,7 +1561,7 @@
         "link": "",
         "name": "Miorine Rembran & Academy Ship",
         "text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand.\nAll friendly (G Generation) Units that are Lv.3 get AP+1 during your opponent's turn.",
-        "traits": [],
+        "traits": ["G Generation", "Warship"],
         "type": "BASE",
         "zones": [
             "Space"
@@ -1577,7 +1577,7 @@
         "link": "",
         "name": "Lacus Clyne & Eternal",
         "text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand. Then, choose 1 rested friendly white (G Generation) Unit. Set it as active. It can't attack during this turn.",
-        "traits": [],
+        "traits": ["G Generation", "Warship"],
         "type": "BASE",
         "zones": [
             "Space"
@@ -1593,7 +1593,7 @@
         "link": "",
         "name": "Tiffa Adill & Freeden",
         "text": "[Burst]Deploy this card.\n[Deploy]Add 1 of your Shields to your hand. Then, if it is your turn, choose 1 Unit with 2 or less HP belonging to each enemy player. Return them to their owners' hands.",
-        "traits": [],
+        "traits": ["G Generation", "Warship"],
         "type": "BASE",
         "zones": [
             "Earth"
@@ -13745,7 +13745,7 @@
         "link": "(Newtype) Trait",
         "name": "Red Gundam",
         "text": "[When Linked]All your Units gain <Repair 1> during this turn.\n(At the end of your turn, this Unit recovers the specified number of HP.)",
-        "traits": [],
+        "traits": ["(Newtype) Trait"],
         "type": "UNIT",
         "zones": [
             "Space",
@@ -20151,7 +20151,7 @@
         "name": "Fatum-00",
         "text": "<Blocker> (Rest this Unit to change the attack target to it.)",
         "traits": [
-            "(Triple Ship Alliance)"
+            "Triple Ship Alliance"
         ],
         "type": "UNIT TOKEN",
         "zones": []
@@ -20374,7 +20374,7 @@
         "link": "",
         "name": "Gundam Exia",
         "text": "",
-        "traits": [],
+        "traits": ["G Generation"],
         "type": "UNIT TOKEN",
         "zones": []
     },
