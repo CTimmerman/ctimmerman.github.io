@@ -1386,7 +1386,10 @@
 		"link": "",
 		"name": "Gerbera Straight",
 		"text": "[Main]/[Action]Choose 1 friendly (G Generation) Unit. It recovers 3 HP.\n[Pilot][Lowe Guele]",
-		"traits": [],
+		"traits": [
+			"G Generation",
+			"Durability"
+		],
 		"type": "COMMAND",
 		"zones": []
 	},
@@ -1442,7 +1445,10 @@
 		"link": "",
 		"name": "Sturm Faust",
 		"text": "[Main]/[Action]Choose 1 (G Generation) Unit. During this turn, it may choose an active enemy Unit as its attack target.\n[Pilot][Jean Luc Duvall]",
-		"traits": [],
+		"traits": [
+			"G Generation",
+			"Support"
+		],
 		"type": "COMMAND",
 		"zones": []
 	},
@@ -1498,7 +1504,10 @@
 		"link": "",
 		"name": "30cm Cannon (APFSDS Round)",
 		"text": "[Main]/[Action]Choose 1 Unit with <Blocker>. Set it as active. It can't attack during this turn.\n[Pilot][Demeziere Sonnen]",
-		"traits": [],
+		"traits": [
+			"G Generation",
+			"Attack"
+		],
 		"type": "COMMAND",
 		"zones": []
 	},

@@ -602,7 +602,6 @@ https://exburst.dev/gundam/deck/152946
 	`# Cees's AI (GP)
 2 ST03-016 GL3C2 Falmel
 1 GD06-105 GL5C3 Grace Under Pressure
-1 EB01-067 GL4C1 Asuna Elmarit
 1 GD04-087 GL4C1 Elan Ceres (Enhanced Person Number 5)
 2 ST05-010 PL4C1 Mikazuki Augus
 3 GD05-085 GL5C1 Amuro Ray
@@ -619,7 +618,7 @@ https://exburst.dev/gundam/deck/152946
 2 GD01-028 GL5C3 Gundam Sandrock
 1 GD04-055 PL5C3 Heine's Gouf Ignited
 4 GD04-032 GL5C3 Xavier's Gyan Hakuji-Packs (GQ)
-3 GD04-017 GL6C5 Zeong
+4 GD04-017 GL6C5 Zeong
 2 GD01-027 GL7C5 Big Zam
 1 GD02-053 PL7C5 Gundam X
 1 GD06-054 PL7C6 GFreD
