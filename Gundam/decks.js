@@ -612,13 +612,13 @@ https://exburst.dev/gundam/deck/152946
 4 ST03-006 GL3C2 Char's Zaku Ⅱ
 1 GD02-062 PL4C2 Amida's Hyakuren
 1 ST13-003 GL4C2 Bertigo
+1 GD03-031 GL4C2 Gundam AGE-1 Flat
 1 GD02-031 GL4C2 Gundam AGE-1 Titus
 1 GD05-056 PL4C2 Rezin's Geara Doga
 4 GD04-027 GL5C3 Bigro
 2 GD01-028 GL5C3 Gundam Sandrock
 1 GD04-055 PL5C3 Heine's Gouf Ignited
 4 GD04-032 GL5C3 Xavier's Gyan Hakuji-Packs (GQ)
-1 GD02-064 PL5C4 Gundam Leopard
 3 GD04-017 GL6C5 Zeong
 2 GD01-027 GL7C5 Big Zam
 1 GD02-053 PL7C5 Gundam X
