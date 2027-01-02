@@ -600,30 +600,25 @@ https://exburst.dev/gundam/deck/152946
 1 GD05-018 GL8C7 Gundam Calibarn
 3 GD06-019 GL8C7 Turn X`,
 	`# Cees's AI (GP)
-2 ST03-016 GL3C2 Falmel
-1 GD06-105 GL5C3 Grace Under Pressure
 1 GD04-087 GL4C1 Elan Ceres (Enhanced Person Number 5)
-2 ST05-010 PL4C1 Mikazuki Augus
-3 GD05-085 GL5C1 Amuro Ray
-3 GD05-093 PL5C1 Char Aznable
-3 GD05-088 GL5C1 Prospera Mercury
-3 ST13-011 GL6C1 Haman Karn
-4 ST03-006 GL3C2 Char's Zaku Ⅱ
-1 GD02-062 PL4C2 Amida's Hyakuren
-1 ST13-003 GL4C2 Bertigo
-1 GD03-031 GL4C2 Gundam AGE-1 Flat
-1 GD02-031 GL4C2 Gundam AGE-1 Titus
-1 GD05-056 PL4C2 Rezin's Geara Doga
+4 GD05-085 GL5C1 Amuro Ray
+4 GD05-093 PL5C1 Char Aznable
+2 GD03-094 PL5C1 Zeheart Galette
+4 ST13-011 GL6C1 Haman Karn
+2 ST11-007 PL3C2 Gundam Leopard
+3 GD06-062 PL3C2 Gyan Hakuji-Packs (GQ)
+2 ST05-006 PL3C2 Hyakuren
+4 GD06-030 GL3C2 Mahiroo
+1 GD05-032 GL4C2 Desultor
 4 GD04-027 GL5C3 Bigro
-2 GD01-028 GL5C3 Gundam Sandrock
-1 GD04-055 PL5C3 Heine's Gouf Ignited
+2 ST09-007 PL5C3 Blast Impulse Gundam
+2 GD04-055 PL5C3 Heine's Gouf Ignited
 4 GD04-032 GL5C3 Xavier's Gyan Hakuji-Packs (GQ)
 4 GD04-017 GL6C5 Zeong
-2 GD01-027 GL7C5 Big Zam
+1 GD01-027 GL7C5 Big Zam
 1 GD02-053 PL7C5 Gundam X
-1 GD06-054 PL7C6 GFreD
-3 GD05-054 PL8C7 Alpha Azieru
-1 GD01-024 GL8C8 Wing Gundam Zero`,
+4 GD06-054 PL7C6 GFreD
+1 GD06-019 GL8C7 Turn X`,
 	`# Cees's AI (GR)
 3 ST13-016 GL2C1 Sodon
 3 ST13-015 RL4C2 Operation to Intercept Solomon

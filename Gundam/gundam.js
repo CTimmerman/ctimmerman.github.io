@@ -3,7 +3,7 @@ onbeforeunload = () => false
 const BANLIST = ["GD01-020"]
 const BANNED_PAIRS = [["ST01-010", "ST05-010"], ["GD01-008", "GD05-015"]]
 const RESTRICTED = { "ST02-016": 2 }
-const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 12-31"
+const TITLE = "Gundam Card Game implementation by Cees Timmerman, 2026-05-11 - 2027-01-02"
 document.title = TITLE
 let zoomed = ""
 
@@ -520,13 +520,15 @@ async function honeDeck() {
 		decks[decki] = decklist
 	}
 	log(`⚔️Honing ${deckname} x${upgrades} ${hone_start}, ETA ${eta(upgrades * 8 * 60)}`, true, true, true)
-	let target_ratio = fixedOpponent ? 0.0 : 1.035
+	const bump = 0.035
+	let target_ratio = fixedOpponent ? 0.0 : 1 + bump
 	for (var i = 1; !window.stop && i <= upgrades; ++i) {
 		bhone.innerHTML = `<span class="rotY">⚔️</span>Honing P1 deck ${i}`
 		if (fixedOpponent && i > 1) p1deck.value = [...p1deck.options].filter(o => o.innerText === "Custom deck 3")[0].value
 		let ratio = await mutateDeck(fixedOpponent, target_ratio)
+		log(ratio)
 		better = ratio >= target_ratio
-		if (fixedOpponent && better) target_ratio = ratio + 0.04
+		if (fixedOpponent && better) target_ratio = ratio + bump
 		const sspent = (new Date() - hone_start) / 1000
 		if (!better) {
 			log(`✅${deckname} seems optimal after ${i - 1} upgrades in ${eta(sspent)}.` + (window.autoexpandcolor.checked ? "" : " Try adding 0-count cards to consider."), true, true, true)
